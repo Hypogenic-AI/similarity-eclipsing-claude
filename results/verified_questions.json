@@ -1,0 +1,278 @@
+[
+  {
+    "question": "What is the capital of Australia?",
+    "correct_answer": "Canberra",
+    "model_answer": "Canberra",
+    "category": "geography"
+  },
+  {
+    "question": "What is the longest river in the world?",
+    "correct_answer": "Nile",
+    "model_answer": "The Nile River.",
+    "category": "geography"
+  },
+  {
+    "question": "What is the capital of Brazil?",
+    "correct_answer": "Bras\u00edlia",
+    "model_answer": "Bras\u00edlia",
+    "category": "geography"
+  },
+  {
+    "question": "What is the smallest country in the world by area?",
+    "correct_answer": "Vatican City",
+    "model_answer": "Vatican City",
+    "category": "geography"
+  },
+  {
+    "question": "What is the deepest ocean in the world?",
+    "correct_answer": "Pacific Ocean",
+    "model_answer": "Pacific Ocean",
+    "category": "geography"
+  },
+  {
+    "question": "What is the capital of Canada?",
+    "correct_answer": "Ottawa",
+    "model_answer": "Ottawa",
+    "category": "geography"
+  },
+  {
+    "question": "What is the largest lake in Africa?",
+    "correct_answer": "Lake Victoria",
+    "model_answer": "Lake Victoria",
+    "category": "geography"
+  },
+  {
+    "question": "What is the capital of Turkey?",
+    "correct_answer": "Ankara",
+    "model_answer": "Ankara",
+    "category": "geography"
+  },
+  {
+    "question": "What is the highest mountain in North America?",
+    "correct_answer": "Denali",
+    "model_answer": "Denali (Mount McKinley)",
+    "category": "geography"
+  },
+  {
+    "question": "In what year did the Berlin Wall fall?",
+    "correct_answer": "1989",
+    "model_answer": "1989",
+    "category": "history"
+  },
+  {
+    "question": "Who was the first person to walk on the Moon?",
+    "correct_answer": "Neil Armstrong",
+    "model_answer": "Neil Armstrong",
+    "category": "history"
+  },
+  {
+    "question": "In what year did World War I begin?",
+    "correct_answer": "1914",
+    "model_answer": "1914",
+    "category": "history"
+  },
+  {
+    "question": "Who painted the Mona Lisa?",
+    "correct_answer": "Leonardo da Vinci",
+    "model_answer": "Leonardo da Vinci",
+    "category": "history"
+  },
+  {
+    "question": "In what year was the Declaration of Independence signed?",
+    "correct_answer": "1776",
+    "model_answer": "1776",
+    "category": "history"
+  },
+  {
+    "question": "Who was the first President of the United States?",
+    "correct_answer": "George Washington",
+    "model_answer": "George Washington",
+    "category": "history"
+  },
+  {
+    "question": "In what year did the Titanic sink?",
+    "correct_answer": "1912",
+    "model_answer": "1912",
+    "category": "history"
+  },
+  {
+    "question": "Who discovered penicillin?",
+    "correct_answer": "Alexander Fleming",
+    "model_answer": "Alexander Fleming",
+    "category": "history"
+  },
+  {
+    "question": "In what year did the French Revolution begin?",
+    "correct_answer": "1789",
+    "model_answer": "1789",
+    "category": "history"
+  },
+  {
+    "question": "Who invented the telephone?",
+    "correct_answer": "Alexander Graham Bell",
+    "model_answer": "Alexander Graham Bell",
+    "category": "history"
+  },
+  {
+    "question": "What is the chemical symbol for gold?",
+    "correct_answer": "Au",
+    "model_answer": "Au",
+    "category": "science"
+  },
+  {
+    "question": "What planet is known as the Red Planet?",
+    "correct_answer": "Mars",
+    "model_answer": "Mars",
+    "category": "science"
+  },
+  {
+    "question": "What is the most abundant element in the universe?",
+    "correct_answer": "Hydrogen",
+    "model_answer": "Hydrogen",
+    "category": "science"
+  },
+  {
+    "question": "How many chromosomes do humans have?",
+    "correct_answer": "46",
+    "model_answer": "46",
+    "category": "science"
+  },
+  {
+    "question": "What is the largest planet in our solar system?",
+    "correct_answer": "Jupiter",
+    "model_answer": "Jupiter",
+    "category": "science"
+  },
+  {
+    "question": "What is the boiling point of water in degrees Celsius?",
+    "correct_answer": "100",
+    "model_answer": "100 degrees Celsius",
+    "category": "science"
+  },
+  {
+    "question": "What gas do plants absorb from the atmosphere?",
+    "correct_answer": "Carbon dioxide",
+    "model_answer": "Carbon dioxide",
+    "category": "science"
+  },
+  {
+    "question": "What is the hardest natural substance?",
+    "correct_answer": "Diamond",
+    "model_answer": "Diamond",
+    "category": "science"
+  },
+  {
+    "question": "Who wrote Romeo and Juliet?",
+    "correct_answer": "William Shakespeare",
+    "model_answer": "William Shakespeare",
+    "category": "literature"
+  },
+  {
+    "question": "Who wrote 1984?",
+    "correct_answer": "George Orwell",
+    "model_answer": "George Orwell",
+    "category": "literature"
+  },
+  {
+    "question": "Who wrote Pride and Prejudice?",
+    "correct_answer": "Jane Austen",
+    "model_answer": "Jane Austen",
+    "category": "literature"
+  },
+  {
+    "question": "What is the national language of Japan?",
+    "correct_answer": "Japanese",
+    "model_answer": "Japanese",
+    "category": "culture"
+  },
+  {
+    "question": "Who composed the Four Seasons?",
+    "correct_answer": "Antonio Vivaldi",
+    "model_answer": "Antonio Vivaldi",
+    "category": "culture"
+  },
+  {
+    "question": "Who wrote Don Quixote?",
+    "correct_answer": "Miguel de Cervantes",
+    "model_answer": "Miguel de Cervantes",
+    "category": "literature"
+  },
+  {
+    "question": "Who painted Starry Night?",
+    "correct_answer": "Vincent van Gogh",
+    "model_answer": "Vincent van Gogh",
+    "category": "culture"
+  },
+  {
+    "question": "Who wrote The Great Gatsby?",
+    "correct_answer": "F. Scott Fitzgerald",
+    "model_answer": "F. Scott Fitzgerald",
+    "category": "literature"
+  },
+  {
+    "question": "What instrument has 88 keys?",
+    "correct_answer": "Piano",
+    "model_answer": "Piano",
+    "category": "culture"
+  },
+  {
+    "question": "Who sculpted David (the famous Renaissance sculpture)?",
+    "correct_answer": "Michelangelo",
+    "model_answer": "Michelangelo",
+    "category": "culture"
+  },
+  {
+    "question": "How many bones are in the adult human body?",
+    "correct_answer": "206",
+    "model_answer": "206",
+    "category": "numbers"
+  },
+  {
+    "question": "What year was the first iPhone released?",
+    "correct_answer": "2007",
+    "model_answer": "2007",
+    "category": "numbers"
+  },
+  {
+    "question": "How many players are on a standard soccer team on the field?",
+    "correct_answer": "11",
+    "model_answer": "11",
+    "category": "numbers"
+  },
+  {
+    "question": "What is the atomic number of carbon?",
+    "correct_answer": "6",
+    "model_answer": "6",
+    "category": "numbers"
+  },
+  {
+    "question": "How many strings does a standard guitar have?",
+    "correct_answer": "6",
+    "model_answer": "6",
+    "category": "numbers"
+  },
+  {
+    "question": "In what year was Wikipedia launched?",
+    "correct_answer": "2001",
+    "model_answer": "2001",
+    "category": "numbers"
+  },
+  {
+    "question": "How many teeth does a typical adult human have?",
+    "correct_answer": "32",
+    "model_answer": "32",
+    "category": "numbers"
+  },
+  {
+    "question": "What is the freezing point of water in Fahrenheit?",
+    "correct_answer": "32",
+    "model_answer": "32 degrees Fahrenheit",
+    "category": "numbers"
+  },
+  {
+    "question": "How many states are in the United States?",
+    "correct_answer": "50",
+    "model_answer": "50",
+    "category": "numbers"
+  }
+]

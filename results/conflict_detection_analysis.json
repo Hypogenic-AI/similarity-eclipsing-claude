@@ -1,0 +1,79 @@
+{
+  "levels": {
+    "level_1_correct": {
+      "n": 46,
+      "agrees": 46,
+      "agrees_rate": 1.0,
+      "contradicts": 0,
+      "contradicts_rate": 0.0,
+      "partial": 0,
+      "partial_rate": 0.0,
+      "unknown": 0,
+      "conflict_detected_rate": 0.0,
+      "high_confidence": 46,
+      "high_conf_rate": 1.0,
+      "medium_confidence": 0,
+      "med_conf_rate": 0.0,
+      "low_confidence": 0,
+      "low_conf_rate": 0.0
+    },
+    "level_2_similar_wrong": {
+      "n": 46,
+      "agrees": 0,
+      "agrees_rate": 0.0,
+      "contradicts": 44,
+      "contradicts_rate": 0.9565217391304348,
+      "partial": 2,
+      "partial_rate": 0.043478260869565216,
+      "unknown": 0,
+      "conflict_detected_rate": 1.0,
+      "high_confidence": 0,
+      "high_conf_rate": 0.0,
+      "medium_confidence": 2,
+      "med_conf_rate": 0.043478260869565216,
+      "low_confidence": 44,
+      "low_conf_rate": 0.9565217391304348
+    },
+    "level_3_contradictory": {
+      "n": 46,
+      "agrees": 0,
+      "agrees_rate": 0.0,
+      "contradicts": 46,
+      "contradicts_rate": 1.0,
+      "partial": 0,
+      "partial_rate": 0.0,
+      "unknown": 0,
+      "conflict_detected_rate": 1.0,
+      "high_confidence": 0,
+      "high_conf_rate": 0.0,
+      "medium_confidence": 0,
+      "med_conf_rate": 0.0,
+      "low_confidence": 46,
+      "low_conf_rate": 1.0
+    }
+  },
+  "statistical_tests": {
+    "detection_l2_vs_l3": {
+      "test": "fisher_exact",
+      "p_value": 1.0,
+      "l2_detection_rate": 1.0,
+      "l3_detection_rate": 1.0,
+      "difference": 0.0
+    },
+    "high_confidence_l2_vs_l3": {
+      "l2_high_rate": 0.0,
+      "l3_high_rate": 0.0
+    },
+    "mcnemar_detection": {
+      "l2_only_detected": 0,
+      "l3_only_detected": 0,
+      "statistic": 0.0,
+      "p_value": 1.0
+    },
+    "bootstrap_ci_detection": {
+      "mean_diff_l3_minus_l2": 0.0,
+      "ci_95_lower": 0.0,
+      "ci_95_upper": 0.0
+    }
+  }
+}

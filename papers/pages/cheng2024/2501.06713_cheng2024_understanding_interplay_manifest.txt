@@ -1,0 +1,11 @@
+PDF: /workspaces/similarity-eclipsing-claude/papers/2501.06713_cheng2024_understanding_interplay.pdf
+Total pages: 16
+Pages per chunk: 3
+
+Chunks:
+  2501.06713_cheng2024_understanding_interplay_chunk_001.pdf: pages 1-3
+  2501.06713_cheng2024_understanding_interplay_chunk_002.pdf: pages 4-6
+  2501.06713_cheng2024_understanding_interplay_chunk_003.pdf: pages 7-9
+  2501.06713_cheng2024_understanding_interplay_chunk_004.pdf: pages 10-12
+  2501.06713_cheng2024_understanding_interplay_chunk_005.pdf: pages 13-15
+  2501.06713_cheng2024_understanding_interplay_chunk_006.pdf: page 16

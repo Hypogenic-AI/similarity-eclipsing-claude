@@ -1,0 +1,18 @@
+Resource finding phase completed successfully.
+Timestamp: 2026-03-22T20:00:00+00:00
+Papers downloaded: 36
+Datasets downloaded: 6 (NQ-Open, PopQA, TriviaQA, CounterFact, ECHOQA, SQuAD v2)
+Repositories cloned: 4 (CK-PLUG, CAD, Knowledge_Conflict, Knowledge_Interplay)
+
+Key findings:
+- ClashEval (Wu et al., 2024) provides DIRECT evidence for similarity eclipsing:
+  slight deviations from true values are adopted more readily than extreme deviations.
+- CK-PLUG's Confidence Gain metric reveals WHY: similar context doesn't trigger
+  conflict detection because entropy doesn't increase.
+- ECHOQA (Cheng et al., 2024) shows models suppress parametric knowledge even with
+  complementary (non-contradictory but similar) context.
+- The coherence/similarity of counter-evidence is the single most important factor
+  determining whether context overrides parametric knowledge (survey consensus).
+
+Primary dataset for experiments: ECHOQA with custom similarity gradient extension
+Primary baseline: CK-PLUG with Confidence Gain analysis

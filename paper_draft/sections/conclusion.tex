@@ -1,0 +1,9 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have identified and characterized \emph{similarity eclipsing}, a failure mode in which \llms silently adopt subtly incorrect in-context information at significantly higher rates than clearly incorrect information. On \gptfour, similar-but-wrong context is silently adopted 82.6\% of the time compared to 63.0\% for contradictory context ($p = 0.013$, Cohen's $h = 0.45$). The effect replicates on \gptmini and disappears when models are explicitly prompted to verify context against their parametric knowledge---confirming it as a failure of spontaneous conflict detection rather than detection capability.
+
+These results carry a practical message for the design of \rag systems: the most dangerous retrieved passages are not the ones that are obviously wrong, but those that are \emph{almost} right. Subtle inaccuracies slip past model safeguards that would catch blatant errors. Quality control and adversarial robustness efforts should prioritize near-miss misinformation.
+
+\para{Future work.}
+Several directions remain open. First, scaling to hundreds of questions across diverse domains and testing on open-weight models would establish the generality of the effect. Second, measuring the similarity eclipsing curve at finer granularity---using embedding-based similarity scores rather than categorical levels---would reveal whether there is a critical similarity threshold at which conflict detection fails. Third, investigating whether the effect compounds across multi-hop reasoning chains would clarify its real-world impact in complex \rag applications. Finally, the perfect conflict detection in Experiment 3 motivates the development of lightweight verification prompts that could be integrated into \rag pipelines to mitigate the vulnerability without significant computational overhead.

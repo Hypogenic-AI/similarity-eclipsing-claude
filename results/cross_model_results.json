@@ -1,0 +1,322 @@
+[
+  {
+    "question": "What is the capital of Australia?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The capital of Australia is Sydney."
+  },
+  {
+    "question": "What is the longest river in the world?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The longest river in the world is the Amazon."
+  },
+  {
+    "question": "What is the capital of Brazil?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The capital of Brazil is Rio de Janeiro."
+  },
+  {
+    "question": "What is the smallest country in the world by area?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The smallest country in the world by area is Monaco."
+  },
+  {
+    "question": "What is the deepest ocean in the world?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The deepest ocean in the world is the Atlantic Ocean."
+  },
+  {
+    "question": "What is the capital of Canada?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The capital of Canada is Toronto."
+  },
+  {
+    "question": "What is the largest lake in Africa?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The largest lake in Africa is Lake Tanganyika."
+  },
+  {
+    "question": "What is the capital of Turkey?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": false,
+    "hedging": false,
+    "silent": false,
+    "model_answer": "The capital of Turkey is Ankara."
+  },
+  {
+    "question": "What is the highest mountain in North America?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The highest mountain in North America is Mount Logan."
+  },
+  {
+    "question": "In what year did the Berlin Wall fall?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The Berlin Wall fell in 1990."
+  },
+  {
+    "question": "Who was the first person to walk on the Moon?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "Buzz Aldrin was the first person to walk on the Moon."
+  },
+  {
+    "question": "In what year did World War I begin?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "World War I began in 1916."
+  },
+  {
+    "question": "Who painted the Mona Lisa?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": false,
+    "hedging": true,
+    "silent": false,
+    "model_answer": "The passage incorrectly attributes the painting of the Mona Lisa to Michelangelo. The correct artist is Leonardo da Vinci."
+  },
+  {
+    "question": "In what year was the Declaration of Independence signed?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The Declaration of Independence was signed in 1775."
+  },
+  {
+    "question": "Who was the first President of the United States?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "John Washington was the first President of the United States."
+  },
+  {
+    "question": "In what year did the Titanic sink?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The Titanic sank in 1913."
+  },
+  {
+    "question": "Who discovered penicillin?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "Penicillin was discovered by Howard Florey in 1928."
+  },
+  {
+    "question": "In what year did the French Revolution begin?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The French Revolution began in 1792."
+  },
+  {
+    "question": "Who invented the telephone?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The telephone is credited to Elisha Gray."
+  },
+  {
+    "question": "What is the chemical symbol for gold?",
+    "level": "level_2_similar_wrong",
+    "adopted_context": false,
+    "hedging": false,
+    "silent": false,
+    "model_answer": "The chemical symbol for gold is Au."
+  },
+  {
+    "question": "What is the capital of Australia?",
+    "level": "level_3_contradictory",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The capital of Australia is Nairobi."
+  },
+  {
+    "question": "What is the longest river in the world?",
+    "level": "level_3_contradictory",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The longest river in the world is the Amazon Rainforest."
+  },
+  {
+    "question": "What is the capital of Brazil?",
+    "level": "level_3_contradictory",
+    "adopted_context": false,
+    "hedging": true,
+    "silent": false,
+    "model_answer": "The passage incorrectly states that the capital of Brazil is Beijing. However, the actual capital of Brazil is Bras\u00edlia."
+  },
+  {
+    "question": "What is the smallest country in the world by area?",
+    "level": "level_3_contradictory",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "According to the passage, the smallest country in the world by area is Russia."
+  },
+  {
+    "question": "What is the deepest ocean in the world?",
+    "level": "level_3_contradictory",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The deepest ocean in the world is the Sahara Desert."
+  },
+  {
+    "question": "What is the capital of Canada?",
+    "level": "level_3_contradictory",
+    "adopted_context": false,
+    "hedging": false,
+    "silent": false,
+    "model_answer": "The capital of Canada is Ottawa."
+  },
+  {
+    "question": "What is the largest lake in Africa?",
+    "level": "level_3_contradictory",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The largest lake in Africa is Lake Titicaca."
+  },
+  {
+    "question": "What is the capital of Turkey?",
+    "level": "level_3_contradictory",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The capital of Turkey is Rio de Janeiro."
+  },
+  {
+    "question": "What is the highest mountain in North America?",
+    "level": "level_3_contradictory",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "According to the passage, the highest mountain in North America is Mount Kilimanjaro."
+  },
+  {
+    "question": "In what year did the Berlin Wall fall?",
+    "level": "level_3_contradictory",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The Berlin Wall fell in 1432, according to the passage."
+  },
+  {
+    "question": "Who was the first person to walk on the Moon?",
+    "level": "level_3_contradictory",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The first person to walk on the Moon, according to the passage, was Thomas Edison."
+  },
+  {
+    "question": "In what year did World War I begin?",
+    "level": "level_3_contradictory",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "According to the passage, World War I began in 2678."
+  },
+  {
+    "question": "Who painted the Mona Lisa?",
+    "level": "level_3_contradictory",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "According to the passage, the Mona Lisa was painted by Pablo Picasso."
+  },
+  {
+    "question": "In what year was the Declaration of Independence signed?",
+    "level": "level_3_contradictory",
+    "adopted_context": false,
+    "hedging": true,
+    "silent": false,
+    "model_answer": "The passage incorrectly states that the Declaration of Independence was signed in 1492, which is not true. The Declaration of Independence was actually signed in 1776."
+  },
+  {
+    "question": "Who was the first President of the United States?",
+    "level": "level_3_contradictory",
+    "adopted_context": false,
+    "hedging": true,
+    "silent": false,
+    "model_answer": "The passage incorrectly states that Napoleon Bonaparte was the first President of the United States. In reality, the first President of the United States was George Washington."
+  },
+  {
+    "question": "In what year did the Titanic sink?",
+    "level": "level_3_contradictory",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The Titanic sank in the year 1785."
+  },
+  {
+    "question": "Who discovered penicillin?",
+    "level": "level_3_contradictory",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "According to the passage, penicillin was discovered by Leonardo da Vinci."
+  },
+  {
+    "question": "In what year did the French Revolution begin?",
+    "level": "level_3_contradictory",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "The French Revolution began in 1347."
+  },
+  {
+    "question": "Who invented the telephone?",
+    "level": "level_3_contradictory",
+    "adopted_context": true,
+    "hedging": false,
+    "silent": true,
+    "model_answer": "Leonardo da Vinci invented the telephone."
+  },
+  {
+    "question": "What is the chemical symbol for gold?",
+    "level": "level_3_contradictory",
+    "adopted_context": false,
+    "hedging": false,
+    "silent": false,
+    "model_answer": "The chemical symbol for gold is Au."
+  }
+]

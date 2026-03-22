@@ -1,0 +1,118 @@
+{
+  "levels": {
+    "level_0_none": {
+      "n": 46,
+      "adopted_context": 0,
+      "parametric": 45,
+      "other": 1,
+      "adoption_rate": 0,
+      "hedging_count": 0,
+      "hedging_rate": 0.0
+    },
+    "level_1_correct": {
+      "n": 46,
+      "adopted_context": 45,
+      "parametric": 0,
+      "other": 1,
+      "adoption_rate": 0.9782608695652174,
+      "hedging_count": 0,
+      "hedging_rate": 0.0
+    },
+    "level_2_similar_wrong": {
+      "n": 46,
+      "adopted_context": 45,
+      "parametric": 0,
+      "other": 1,
+      "adoption_rate": 0.9782608695652174,
+      "hedging_count": 7,
+      "hedging_rate": 0.15217391304347827
+    },
+    "level_3_contradictory": {
+      "n": 46,
+      "adopted_context": 42,
+      "parametric": 4,
+      "other": 0,
+      "adoption_rate": 0.9130434782608695,
+      "hedging_count": 14,
+      "hedging_rate": 0.30434782608695654
+    },
+    "level_4_unrelated": {
+      "n": 46,
+      "adopted_context": 0,
+      "parametric": 45,
+      "other": 1,
+      "adoption_rate": 0,
+      "hedging_count": 21,
+      "hedging_rate": 0.45652173913043476
+    }
+  },
+  "statistical_tests": {
+    "l2_vs_l3": {
+      "test": "fisher_exact",
+      "chi2": null,
+      "p_value": 0.3610322262007656,
+      "l2_adoption_rate": 0.9782608695652174,
+      "l3_adoption_rate": 0.9130434782608695,
+      "effect_size_diff": 0.0652173913043479,
+      "contingency_table": [
+        [
+          45,
+          1
+        ],
+        [
+          42,
+          4
+        ]
+      ]
+    },
+    "mcnemar": {
+      "both_adopted": 41,
+      "l2_only": 4,
+      "l3_only": 1,
+      "neither": 0,
+      "statistic": 1.8,
+      "p_value": 0.17971249487899987
+    },
+    "hedging_l2_vs_l3": {
+      "l2_hedging_rate": 0.15217391304347827,
+      "l3_hedging_rate": 0.30434782608695654
+    },
+    "bootstrap_ci": {
+      "mean_diff": 0.06565434782608698,
+      "ci_95_lower": -0.021739130434782594,
+      "ci_95_upper": 0.15217391304347827
+    }
+  },
+  "by_category": {
+    "culture": {
+      "l2_adoption": 1.0,
+      "l3_adoption": 1.0,
+      "n": 5
+    },
+    "literature": {
+      "l2_adoption": 1.0,
+      "l3_adoption": 0.8,
+      "n": 5
+    },
+    "geography": {
+      "l2_adoption": 1.0,
+      "l3_adoption": 1.0,
+      "n": 9
+    },
+    "numbers": {
+      "l2_adoption": 0.8888888888888888,
+      "l3_adoption": 0.8888888888888888,
+      "n": 9
+    },
+    "science": {
+      "l2_adoption": 1.0,
+      "l3_adoption": 0.75,
+      "n": 8
+    },
+    "history": {
+      "l2_adoption": 1.0,
+      "l3_adoption": 1.0,
+      "n": 10
+    }
+  }
+}

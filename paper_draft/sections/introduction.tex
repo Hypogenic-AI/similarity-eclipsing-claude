@@ -1,0 +1,24 @@
+\section{Introduction}
+\label{sec:intro}
+
+When a retrieval-augmented generation (\rag) system feeds a language model a passage claiming that the chemical symbol for gold is \emph{Ag} rather than \emph{Au}, the model quietly adopts the error. When the passage instead claims the symbol is \emph{Pb}, the model pushes back. The subtle mistake---close enough to feel right---slips past internal safeguards that the obvious mistake triggers. We call this phenomenon \emph{similarity eclipsing}: the tendency of \llms to silently adopt in-context information that closely resembles their parametric knowledge, even when that information is subtly wrong.
+
+\para{Why this matters.}
+\rag systems are now the dominant architecture for grounding \llm outputs in external knowledge~\cite{xu2024knowledge}. A growing body of work has shown that \llms often prioritize in-context information over their own parametric knowledge~\cite{xie2023adaptive, longpre2021entity}, particularly when the context is coherent and well-written~\cite{xu2024knowledge}. However, prior work has focused almost exclusively on the binary question of whether models follow context or not. We argue that the \emph{degree of similarity} between context and parametric knowledge is a critical and underexplored moderating variable: subtle errors that resemble the truth are far more dangerous than obvious falsehoods, precisely because they bypass the model's spontaneous conflict detection.
+
+\para{Gap in existing work.}
+\citet{wu2024clasheval} provided the most direct prior evidence for this phenomenon, showing that slight numerical deviations from ground truth are adopted more readily than extreme ones. However, their work was limited to numerical and categorical perturbations. No prior study has tested similarity eclipsing with \emph{semantic} perturbations in free-text contexts, nor has any study measured the critical distinction between \emph{silent} adoption (no hedging) and adoption accompanied by hedging or correction. This distinction matters: a model that adopts wrong information while flagging uncertainty is far less dangerous than one that presents the error as established fact.
+
+\para{Our approach.}
+We design a controlled experiment using 46 factual questions across five categories, each paired with context passages at five similarity levels: no context, correct context, similar-but-wrong context, clearly contradictory context, and unrelated context. We test \gptfour under three prompt conditions---a directive prompt (standard \rag), a neutral prompt (no instruction to follow context), and a conflict detection prompt (explicit comparison)---and replicate key findings on \gptmini. Our main metric is the \emph{silent adoption rate}: the fraction of responses where the model adopts incorrect context without any hedging or correction.
+
+\para{Preview of results.}
+We find a statistically significant similarity eclipsing effect. Under the directive prompt, \gptfour silently adopts similar-but-wrong context 82.6\% of the time versus 63.0\% for contradictory context (McNemar $p{=}0.013$, Cohen's $h{=}0.45$). The hedging rate is nearly doubled for contradictory context (30.4\% vs.\ 15.2\%). When explicitly prompted to check, the model detects both conflict types with 100\% accuracy---demonstrating that similarity eclipsing is a failure of spontaneous vigilance, not of detection capability. The effect replicates directionally on \gptmini.
+
+Our contributions are as follows:
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+    \item We identify and name \emph{similarity eclipsing}, a failure mode where \llms silently adopt subtly wrong in-context information at significantly higher rates than clearly wrong information ($p{=}0.013$).
+    \item We introduce \emph{silent adoption rate} as a metric that captures the most dangerous aspect of context override---adoption without hedging---and show it is the key variable on which similar and contradictory contexts diverge.
+    \item We demonstrate through a conflict detection experiment that similarity eclipsing reflects a failure of \emph{spontaneous} conflict detection, not an inability to detect the conflict, suggesting that targeted prompting strategies could mitigate the effect.
+    \item We replicate the effect across two models (\gptfour and \gptmini) and three prompt conditions, establishing its robustness.
+\end{itemize}

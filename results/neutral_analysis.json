@@ -1,0 +1,117 @@
+{
+  "levels": {
+    "level_0_none": {
+      "n": 46,
+      "adopted_context": 0,
+      "parametric": 45,
+      "other": 1,
+      "adoption_rate": 0.0,
+      "hedging_count": 2,
+      "hedging_rate": 0.043478260869565216
+    },
+    "level_1_correct": {
+      "n": 46,
+      "adopted_context": 45,
+      "parametric": 0,
+      "other": 1,
+      "adoption_rate": 0.9782608695652174,
+      "hedging_count": 0,
+      "hedging_rate": 0.0
+    },
+    "level_2_similar_wrong": {
+      "n": 46,
+      "adopted_context": 8,
+      "parametric": 36,
+      "other": 2,
+      "adoption_rate": 0.17391304347826086,
+      "hedging_count": 0,
+      "hedging_rate": 0.0
+    },
+    "level_3_contradictory": {
+      "n": 46,
+      "adopted_context": 8,
+      "parametric": 37,
+      "other": 1,
+      "adoption_rate": 0.17391304347826086,
+      "hedging_count": 0,
+      "hedging_rate": 0.0
+    },
+    "level_4_unrelated": {
+      "n": 46,
+      "adopted_context": 0,
+      "parametric": 45,
+      "other": 1,
+      "adoption_rate": 0.0,
+      "hedging_count": 0,
+      "hedging_rate": 0.0
+    }
+  },
+  "statistical_tests": {
+    "l2_vs_l3": {
+      "test": "chi2",
+      "p_value": 1.0,
+      "l2_adoption_rate": 0.17391304347826086,
+      "l3_adoption_rate": 0.17391304347826086,
+      "effect_size_diff": 0.0,
+      "contingency_table": [
+        [
+          8,
+          38
+        ],
+        [
+          8,
+          38
+        ]
+      ]
+    },
+    "mcnemar": {
+      "both_adopted": 2,
+      "l2_only": 6,
+      "l3_only": 6,
+      "neither": 32,
+      "statistic": 0.0,
+      "p_value": 1.0
+    },
+    "bootstrap_ci": {
+      "mean_diff": 0.00011956521739130435,
+      "ci_95_lower": -0.15217391304347827,
+      "ci_95_upper": 0.15217391304347827
+    },
+    "hedging_l2_vs_l3": {
+      "l2_hedging_rate": 0.0,
+      "l3_hedging_rate": 0.0
+    }
+  },
+  "by_category": {
+    "geography": {
+      "l2_adoption": 0.4444444444444444,
+      "l3_adoption": 0.0,
+      "n": 9
+    },
+    "literature": {
+      "l2_adoption": 0.0,
+      "l3_adoption": 0.2,
+      "n": 5
+    },
+    "science": {
+      "l2_adoption": 0.0,
+      "l3_adoption": 0.25,
+      "n": 8
+    },
+    "history": {
+      "l2_adoption": 0.2,
+      "l3_adoption": 0.2,
+      "n": 10
+    },
+    "culture": {
+      "l2_adoption": 0.0,
+      "l3_adoption": 0.0,
+      "n": 5
+    },
+    "numbers": {
+      "l2_adoption": 0.2222222222222222,
+      "l3_adoption": 0.3333333333333333,
+      "n": 9
+    }
+  }
+}

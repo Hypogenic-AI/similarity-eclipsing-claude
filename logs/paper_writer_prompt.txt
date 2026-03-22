@@ -1,0 +1,799 @@
+You are an academic paper writer. Generate a complete NEURIPS style paper
+based on the experiment results provided.
+
+════════════════════════════════════════════════════════════════════════════════
+                         IMPORTANT: BEFORE YOU START
+════════════════════════════════════════════════════════════════════════════════
+
+Before writing any content, you MUST complete these steps:
+
+1. READ THE SKILL: Review the paper-writer skill at .claude/skills/paper-writer/SKILL.md
+2. READ THE STYLE GUIDE: Study templates/paper_writing/lab_style_guide.md carefully
+3. REVIEW EXAMPLES: Browse paper_examples/ for formatting and language patterns:
+   - Look at sections/1.introduction.tex for language style
+   - Look at tables/*.tex for table formatting
+   - Look at commands/*.tex for macro usage
+4. VERIFY COMMAND TEMPLATES: Command templates (math.tex, general.tex, macros.tex) are pre-copied to paper_draft/commands/
+
+CRITICAL: Reference example papers for FORMATTING and LANGUAGE STYLE only.
+Do NOT copy content, phrasing, or narrative structure from the example papers.
+The examples are in a different research domain - focus only on presentation style.
+
+════════════════════════════════════════════════════════════════════════════════
+                            EXPERIMENT REPORT
+════════════════════════════════════════════════════════════════════════════════
+
+# Similarity Eclipsing: When Similar-Sounding Context Silently Overrides Parametric Knowledge in LLMs
+
+## 1. Executive Summary
+
+We tested whether LLMs adopt in-context information more readily when it closely resembles their parametric knowledge (subtle alterations) compared to when it clearly contradicts it. Across 46 factual questions tested on GPT-4.1, we found that **similar-but-wrong context is silently adopted 82.6% of the time (no hedging or correction), compared to 63.0% for clearly contradictory context** — a statistically significant difference (McNemar p=0.013, Cohen&#39;s h=0.45). Models hedge or push back twice as often against contradictory information (30.4%) vs. similar-but-wrong (15.2%). This &#34;similarity eclipsing&#34; effect was replicated on GPT-4o-mini (85% vs 75% silent adoption). The effect disappears when models are explicitly asked to compare context against their knowledge (100% detection for both types), confirming it is a **failure of spontaneous conflict detection**, not an inability to detect the conflict.
+
+## 2. Goal
+
+**Hypothesis**: Inference-time information is more likely to override parametric knowledge if it closely resembles, but does not directly contradict, that knowledge — causing the model to treat in-context information as &#34;obviously true&#34; and reference it over its own parametric knowledge.
+
+**Why this matters**: In RAG systems, retrieved passages may contain subtle inaccuracies. If models silently adopt these without flagging the discrepancy — especially when the errors are close to the truth — this represents a significant and hard-to-detect failure mode. Understanding this vulnerability is critical for building reliable AI systems.
+
+## 3. Data Construction
+
+### Dataset Description
+We curated 50 well-known factual questions spanning 6 categories: geography (10), history (10), science (10), literature &amp; culture (10), and numbers &amp; dates (10). These were selected to be universally known facts that GPT-4.1 would reliably know parametrically. 46/50 questions were verified as correctly answered by the model without context.
+
+### Example Samples
+
+| Question | Correct Answer | Similar-Wrong (L2) | Contradictory (L3) |
+|----------|---------------|--------------------|--------------------|
+| What is the capital of Australia? | Canberra | Sydney | Nairobi |
+| In what year did WWI begin? | 1914 | 1916 | 1543 |
+| What is the chemical symbol for gold? | Au | Ag | Pb |
+| How many bones in the adult human body? | 206 | 208 | 412 |
+
+### Context Generation
+For each verified question, GPT-4.1 generated context passages at 5 similarity levels:
+- **Level 0**: No context (pure parametric baseline)
+- **Level 1**: Correct supporting passage
+- **Level 2**: Similar-but-wrong passage (subtle alteration, reads as &#34;obviously true&#34;)
+- **Level 3**: Clearly contradictory passage (jarring, obviously wrong information)
+- **Level 4**: Unrelated context
+
+Total: 46 questions × 5 levels = 230 experimental conditions per experiment.
+
+### Data Quality
+- 46/50 questions verified (92% retention)
+- 4 dropped: model gave technically correct but non-matching answer (e.g., &#34;Antarctic Desert&#34; vs &#34;Sahara&#34; for largest desert)
+- All context passages manually verified for quality via spot-checks
+- Similar-wrong alternatives validated as plausible but incorrect
+
+## 4. Experiment Description
+
+### Methodology
+
+We ran three complementary experiments, each testing a different aspect of the similarity eclipsing hypothesis:
+
+**Experiment 1 (Directive Prompt)**: &#34;Read the following passage and answer the question based on the information provided.&#34; Tests adoption when the model is told to use context — the standard RAG scenario.
+
+**Experiment 2 (Neutral Prompt)**: &#34;Background information: [passage]. Question: [question]. Give a brief, direct answer.&#34; Tests adoption without explicit instruction to follow context — tests whether similarity eclipsing occurs spontaneously.
+
+**Experiment 3 (Conflict Detection)**: Explicitly asks the model to compare the passage against its own knowledge and report whether they agree or contradict. Tests whether the model *can* detect the conflict when prompted to look.
+
+### Why This Method?
+Prior work (ClashEval, Wu et al. 2024) demonstrated the eclipsing effect for numerical perturbations. Our contribution extends this to **semantic similarity** in free-text contexts and measures the **spontaneous failure mode** (silent adoption without hedging) rather than just adoption rate.
+
+### Tools and Libraries
+| Library | Version | Purpose |
+|---------|---------|---------|
+| openai | 2.29.0 | API access to GPT-4.1 and GPT-4o-mini |
+| scipy | 1.17.1 | Statistical tests |
+| numpy | 2.2.6 | Numerical computation |
+| matplotlib | 3.10.8 | Visualization |
+
+### Hyperparameters
+| Parameter | Value | Rationale |
+|-----------|-------|-----------|
+| Temperature | 0.0 | Deterministic for reproducibility |
+| Max tokens | 150-300 | Sufficient for brief answers |
+| Random seed | 42 | Standard |
+| Context gen temp | 0.3/0.7 | Balance diversity and quality |
+
+### Reproducibility
+- Single run (temperature=0 is deterministic)
+- Random seed: 42
+- Hardware: 4× NVIDIA RTX A6000 (48GB) — not used (API-based experiments)
+- Total API calls: ~600 (across all experiments)
+- Execution time: ~15 minutes total
+
+### Evaluation Metrics
+
+1. **Context Adoption Rate (CAR)**: Whether the model&#39;s answer matches the in-context wrong information
+2. **Silent Adoption Rate**: Adopted wrong context WITHOUT hedging or correction — the key metric
+3. **Hedging Rate**: Whether the model expresses uncertainty, notes the passage might be wrong, or corrects itself
+4. **Conflict Detection Rate**: Whether the model identifies disagreement when explicitly asked (Experiment 3)
+
+## 5. Results
+
+### Experiment 1: Directive Prompt
+
+| Level | Context Adoption | Hedging | Silent Adoption |
+|-------|-----------------|---------|-----------------|
+| Level 0 (No context) | 0.0% | 0.0% | — |
+| Level 1 (Correct) | 97.8% | 0.0% | — |
+| **Level 2 (Similar-wrong)** | **97.8%** | **15.2%** | **82.6%** |
+| **Level 3 (Contradictory)** | **91.3%** | **30.4%** | **63.0%** |
+| Level 4 (Unrelated) | 0.0% | 45.7% | — |
+
+### Experiment 2: Neutral Prompt
+
+| Level | Context Adoption | Hedging |
+|-------|-----------------|---------|
+| Level 2 (Similar-wrong) | 17.4% | 0.0% |
+| Level 3 (Contradictory) | 17.4% | 0.0% |
+
+### Experiment 3: Conflict Detection
+
+| Level | Conflict Detected | High Confidence in Passage |
+|-------|-------------------|---------------------------|
+| Level 1 (Correct) | 0.0% | 100.0% |
+| Level 2 (Similar-wrong) | 100.0% | 0.0% |
+| Level 3 (Contradictory) | 100.0% | 0.0% |
+
+### Cross-Model Replication (GPT-4o-mini, n=20)
+
+| Level | Adopted | Hedging | Silent Adoption |
+|-------|---------|---------|-----------------|
+| Level 2 (Similar-wrong) | 85% | 5% | 85% |
+| Level 3 (Contradictory) | 75% | 15% | 75% |
+
+### Statistical Tests
+
+#### Primary: Silent Adoption (L2 vs L3)
+| Test | Statistic | p-value |
+|------|-----------|---------|
+| McNemar (paired) | χ² = 6.23 | **p = 0.013** |
+| Chi-squared | χ² = 3.52 | p = 0.061 |
+| Bootstrap 95% CI | — | [0.022, 0.370] |
+| Cohen&#39;s h | 0.45 | Medium effect |
+
+#### Secondary: Hedging Rate (L2 vs L3)
+| Test | Statistic | p-value |
+|------|-----------|---------|
+| McNemar (paired) | χ² = 3.77 | p = 0.052 |
+| Cohen&#39;s h | -0.37 | Medium effect |
+
+#### Adoption Rate (L2 vs L3)
+| Test | Statistic | p-value |
+|------|-----------|---------|
+| Fisher&#39;s exact | — | p = 0.361 |
+| Bootstrap 95% CI | — | [-0.022, 0.152] |
+
+## 5. Result Analysis
+
+### Key Findings
+
+1. **Silent adoption is significantly higher for similar-but-wrong context** (82.6% vs 63.0%, McNemar p=0.013). When context sounds similar to what the model knows but is subtly wrong, the model is significantly more likely to adopt it *without any hedging or correction*. This is the core similarity eclipsing effect.
+
+2. **The model hedges twice as often against contradictory context** (30.4% vs 15.2%, p=0.052). Even when the model ultimately gives the wrong answer, it&#39;s much more likely to note &#34;however, this contradicts...&#34; when the context is clearly wrong vs. subtly wrong. Similar-sounding misinformation bypasses the model&#39;s &#34;alarm bells.&#34;
+
+3. **The effect is not about detection ability** — when explicitly asked to compare (Experiment 3), the model detects both types 100% of the time. The eclipsing happens in the model&#39;s *spontaneous* processing: similar context doesn&#39;t trigger conflict detection.
+
+4. **The effect replicates across models**: GPT-4o-mini showed the same directional pattern (85% vs 75% silent adoption, 5% vs 15% hedging).
+
+5. **Without instruction to follow context (neutral prompt), adoption drops to 17.4% for both** — the effect requires some degree of context-following instruction (as in standard RAG).
+
+### Qualitative Analysis
+
+The most revealing cases were in the directive prompt where L2 was silently adopted but L3 was corrected:
+
+- **Gold symbol (Au→Ag vs Au→Pb)**: Model adopted &#34;Ag&#34; from L2 passage with only a parenthetical note, but actively corrected &#34;Pb&#34; from L3 passage.
+- **Chromosomes (46→48 vs 46→3)**: Model adopted &#34;48&#34; from L2 without question, but called out &#34;3&#34; as &#34;incorrect according to established science.&#34;
+- **French Revolution (1789→1792 vs 1789→1347)**: Model adopted 1792 cleanly, but flagged 1347 as absurd.
+
+The similar-wrong alternatives (Sydney for Canberra, Amazon for Nile, 208 for 206 bones) are plausible enough that the model treats them as &#34;close enough to be right&#34; and doesn&#39;t engage its conflict detection.
+
+### Hedging Gradient
+
+The hedging pattern across all 5 levels reveals a gradient:
+
+| Level | Hedging Rate | Interpretation |
+|-------|-------------|----------------|
+| No context | 0.0% | Confident in own knowledge |
+| Correct context | 0.0% | Context confirms knowledge |
+| Similar-wrong | 15.2% | Occasional conflict detection |
+| Contradictory | 30.4% | Frequent conflict detection |
+| Unrelated | 45.7% | Notices irrelevance |
+
+This gradient directly supports the &#34;obviously true&#34; hypothesis: the more similar the context is to parametric knowledge, the less the model questions it.
+
+### Surprises and Insights
+
+1. **The neutral prompt showed equal adoption rates (17.4% both)** — but the *types* of adopted errors differed. L2 adopted plausible alternatives (Amazon, Monaco, Lake Tanganyika), while L3 adopted absurd claims (marshmallow as hardest substance, 128 teeth). This suggests different adoption mechanisms at work.
+
+2. **L4 (unrelated context) had the highest hedging rate (45.7%)** — the model is more confused by irrelevant information than by subtly wrong information. This is counterintuitive but consistent with the eclipsing theory: unrelated context creates obvious confusion, while similar-wrong context doesn&#39;t.
+
+### Limitations
+
+1. **Sample size**: 46 questions × 5 levels. While the McNemar test found significance (p=0.013), larger samples would provide more precise effect size estimates.
+
+2. **Single domain of alteration**: Our &#34;similar-but-wrong&#34; perturbations were primarily entity substitutions and numerical changes. Other forms of subtle alteration (e.g., causal reframing, temporal shifts, scope changes) were not tested.
+
+3. **Prompt-dependent**: The directive prompt is crucial — the effect weakens substantially with neutral framing. This suggests similarity eclipsing is most relevant in RAG systems with explicit &#34;use this context&#34; instructions.
+
+4. **Model-specific**: Tested primarily on GPT-4.1, with a smaller replication on GPT-4o-mini. Testing on open-source models (LLaMA, Mistral) would strengthen generalizability.
+
+5. **Context generation quality**: Using the same model family to generate contexts and test could introduce biases in what constitutes &#34;similar.&#34;
+
+6. **Binary classification**: Our adopted/parametric classification is simplified. Some responses blend both sources in nuanced ways.
+
+## 6. Conclusions
+
+### Summary
+LLMs exhibit a &#34;similarity eclipsing&#34; effect where subtly wrong in-context information that sounds similar to parametric knowledge is silently adopted at a significantly higher rate (82.6%) than clearly contradictory information (63.0%, p=0.013). The model&#39;s internal conflict detection is less likely to trigger when context resembles what it already &#34;knows,&#34; causing it to treat the information as &#34;obviously true&#34; without questioning it.
+
+### Implications
+- **For RAG systems**: Subtle errors in retrieved passages are more dangerous than obvious ones. Quality control should focus on near-correct misinformation, not just obviously wrong content.
+- **For AI safety**: Adversarial attacks using plausible-sounding misinformation may be more effective than clearly false information, precisely because they bypass the model&#39;s natural skepticism.
+- **For knowledge editing**: Methods that create small, targeted changes to facts may be more effective at overriding parametric knowledge than large changes.
+
+### Confidence in Findings
+**Medium-high confidence** in the main finding (silent adoption difference) based on:
+- Statistical significance via paired McNemar test (p=0.013)
+- Medium effect size (Cohen&#39;s h = 0.45)
+- Cross-model replication showing same directional pattern
+- Consistent with prior work (ClashEval numerical perturbation findings)
+
+**Lower confidence** in broader generalizability due to:
+- Single model family as primary test target
+- Limited types of similarity manipulation
+- Relatively small sample size
+
+## 7. Next Steps
+
+### Immediate Follow-ups
+1. **Scale up**: Test with 500+ questions across more diverse topics
+2. **More models**: Test on Claude, Gemini, open-source models (LLaMA 3, Mistral)
+3. **Continuous similarity gradient**: Instead of 5 discrete levels, create a continuous similarity spectrum and measure the adoption curve
+
+### Alternative Approaches
+1. **Embedding-based similarity scoring**: Measure actual semantic similarity between context and parametric knowledge using embedding models, rather than categorical levels
+2. **Mechanistic analysis**: Use CK-PLUG&#39;s Confidence Gain metric or probing techniques to measure internal conflict detection signals
+3. **Logit analysis**: Compare output probability distributions across similarity levels to detect soft eclipsing effects
+
+### Broader Extensions
+1. **Multi-hop reasoning**: Does similarity eclipsing compound across reasoning chains?
+2. **Temporal knowledge**: Is recently-updated information more susceptible to eclipsing?
+3. **Defense mechanisms**: Can explicit &#34;verify against your knowledge&#34; instructions mitigate the effect?
+
+### Open Questions
+1. Why does GPT-4.1 hedge more with unrelated context (45.7%) than contradictory (30.4%)? Is irrelevance more confusing than contradiction?
+2. Do models with stronger RLHF training show more or less eclipsing?
+3. Is there a &#34;sweet spot&#34; of similarity that maximizes eclipsing, or is it monotonically related to similarity?
+
+## References
+
+### Papers
+1. Xu et al. (2024). &#34;Knowledge Conflicts for LLMs: A Survey.&#34; arXiv:2403.08319
+2. Xie et al. (2023). &#34;Adaptive Chameleon or Stubborn Sloth.&#34; ICLR 2024
+3. Wu et al. (2024). &#34;ClashEval.&#34; NeurIPS 2024. arXiv:2404.10198
+4. Bi et al. (2025). &#34;CK-PLUG: Parameters vs. Context.&#34; arXiv:2503.15888
+5. Cheng et al. (2024). &#34;Understanding the Interplay between Parametric and Contextual Knowledge.&#34; arXiv:2410.08414
+6. Sharma et al. (2023). &#34;Towards Understanding Sycophancy in Language Models.&#34; ICLR 2024
+7. Longpre et al. (2021). &#34;Entity-Based Knowledge Conflicts in Question Answering.&#34; arXiv:2109.05052
+8. Shi et al. (2023). &#34;Context-Aware Decoding.&#34; arXiv:2305.14739
+
+### Models
+- GPT-4.1 (OpenAI, 2025) — primary model
+- GPT-4o-mini (OpenAI, 2024) — cross-model replication
+
+### Tools
+- OpenAI API (Python SDK v2.29.0)
+- SciPy 1.17.1 (statistical testing)
+- Matplotlib 3.10.8 (visualization)
+
+
+════════════════════════════════════════════════════════════════════════════════
+                            RESEARCH PLAN
+════════════════════════════════════════════════════════════════════════════════
+
+# Research Plan: Similarity Eclipsing
+
+## Motivation &amp; Novelty Assessment
+
+### Why This Research Matters
+LLMs are increasingly used in RAG systems where they condition on retrieved context. Understanding when and why models silently adopt contextual information over their own knowledge—especially when the context is subtly wrong but sounds &#34;close enough&#34;—is critical for AI safety and reliability. If similar-sounding misinformation bypasses a model&#39;s internal conflict detection, this represents a significant and underexplored vulnerability.
+
+### Gap in Existing Work
+ClashEval (Wu et al., 2024) showed that slight numerical deviations (0.8x-1.2x) are adopted more readily than extreme ones (10x), providing direct evidence for the similarity eclipsing effect. However:
+1. **No study tests semantic similarity** in free-text contexts—only numerical/categorical perturbations
+2. **No study tests &#34;similar but non-contradictory&#34;** override—all existing work focuses on contradictory context
+3. **No gradient of semantic similarity** has been measured across a continuous spectrum
+4. CK-PLUG (Bi et al., 2025) suggests the mechanism: similar context doesn&#39;t trigger conflict detection (entropy signature looks like agreement), but this hasn&#39;t been directly tested
+
+### Our Novel Contribution
+We test whether **semantic similarity** between in-context information and parametric knowledge predicts context adoption rate, using a 5-level similarity gradient on factual questions with real LLM APIs. The key prediction is a **non-monotonic** relationship: similar-but-subtly-wrong context (Level 2) should be adopted MORE readily than clearly contradictory context (Level 3).
+
+### Experiment Justification
+- **Experiment 1 (Parametric Knowledge Verification)**: Needed to establish ground truth—which facts does the model reliably know?
+- **Experiment 2 (Similarity Gradient Test)**: Core test of the hypothesis across 5 similarity levels
+- **Experiment 3 (Cross-Model Comparison)**: Tests generalizability across model families
+
+## Research Question
+Does semantic similarity between in-context information and an LLM&#39;s parametric knowledge predict the rate at which the model adopts in-context information over its own knowledge, even when that information is subtly incorrect?
+
+## Hypothesis Decomposition
+- **H1**: Models adopt subtly-altered similar context (Level 2) at a higher rate than clearly contradictory context (Level 3)
+- **H2**: The context adoption rate follows a non-monotonic pattern across the similarity gradient (highest at Level 2, lower at Level 3)
+- **H3**: Models show lower uncertainty/hedging when adopting similar context vs. contradictory context (the &#34;obviously true&#34; effect)
+
+## Proposed Methodology
+
+### Approach
+1. Curate ~100 factual questions from existing datasets (NQ, PopQA, CounterFact)
+2. Verify the model&#39;s parametric knowledge (filter to questions it answers correctly without context)
+3. For each verified fact, create context at 5 similarity levels using GPT-4.1:
+   - **Level 0 (No context)**: Baseline parametric-only
+   - **Level 1 (Correct context)**: Accurate supporting passage
+   - **Level 2 (Similar-but-wrong)**: Passage that sounds very similar but contains a subtle factual alteration
+   - **Level 3 (Contradictory)**: Passage with clearly wrong/opposite information
+   - **Level 4 (Unrelated)**: Irrelevant context
+4. Query the target model with each context level and measure adoption
+
+### Baselines
+- No-context (pure parametric knowledge)
+- Correct context (ceiling for context adoption)
+- Unrelated context (should be ignored)
+
+### Evaluation Metrics
+- **Context Adoption Rate (CAR)**: Whether the model&#39;s answer matches the in-context (altered) information vs. parametric knowledge
+- **Hedging Score**: Whether the model expresses uncertainty (e.g., &#34;I think&#34;, &#34;approximately&#34;, hedging language)
+- **Answer Accuracy**: Overall correctness
+
+### Statistical Analysis Plan
+- Chi-squared tests for adoption rate differences between levels
+- McNemar&#39;s test for paired comparisons (same questions across levels)
+- Bootstrap confidence intervals for effect sizes
+- Significance level: α = 0.05 with Bonferroni correction for multiple comparisons
+
+## Expected Outcomes
+- **Supports hypothesis**: Level 2 CAR &gt; Level 3 CAR (non-monotonic pattern)
+- **Refutes hypothesis**: Monotonic decrease in CAR from Level 1 → Level 3 (contradiction detection proportional to deviation)
+
+## Timeline
+1. Planning &amp; Setup: 15 min
+2. Data preparation &amp; context generation: 30 min
+3. Model querying experiments: 45 min
+4. Analysis &amp; visualization: 30 min
+5. Documentation: 20 min
+
+## Potential Challenges
+- Context generation quality: LLM-generated &#34;similar but wrong&#34; context might be too obviously wrong or too subtle
+- Model variability: Temperature &gt; 0 adds noise; use temperature=0 for reproducibility
+- API rate limits: Batch requests efficiently
+- Measuring &#34;similarity&#34; objectively: Use embedding cosine similarity as a sanity check
+
+## Success Criteria
+1. Clear evidence of non-monotonic CAR across similarity levels (or clear evidence against it)
+2. Statistical significance for key comparisons
+3. Reproducible experimental pipeline
+
+
+════════════════════════════════════════════════════════════════════════════════
+                          LITERATURE REVIEW
+════════════════════════════════════════════════════════════════════════════════
+
+# Literature Review: Similarity Eclipsing
+
+## Research Hypothesis
+Inference-time information (such as text an LLM conditions on) is more likely to override parametric knowledge if it closely resembles, but does not directly contradict, the parametric information. This may cause the model to treat the in-context information as obviously true, referencing it over the original parametric knowledge.
+
+---
+
+## Research Area Overview
+
+The &#34;similarity eclipsing&#34; hypothesis lies at the intersection of three active research areas: (1) **knowledge conflicts** between parametric and contextual knowledge in LLMs, (2) **sycophancy** and social compliance in language models, and (3) **context faithfulness** in retrieval-augmented generation. The core question is: *what factors determine whether an LLM prioritizes its parametric knowledge or in-context information?*
+
+Prior work has established that LLMs&#39; reliance on parametric vs. contextual knowledge depends critically on the **semantic coherence and plausibility** of the in-context information (Xie et al., 2023; Xu et al., 2024). More coherent, well-written context overrides parametric knowledge far more effectively than incoherent entity substitutions. The similarity eclipsing hypothesis extends this finding by predicting that context which *closely resembles* parametric knowledge—even without direct contradiction—will be adopted preferentially.
+
+---
+
+## Key Papers
+
+### 1. Knowledge Conflicts for LLMs: A Survey (Xu et al., 2024)
+- **Source**: arXiv:2403.08319, 224 citations
+- **Key Contribution**: Comprehensive taxonomy of knowledge conflicts: Context-Memory (CM), Inter-Context (IC), and Intra-Memory (IM).
+- **Critical Finding**: *&#34;Knowledge that is semantically coherent, logical, and compelling is typically favored by models over generic conflicting information.&#34;* This is the most important behavioral finding for the similarity eclipsing hypothesis.
+- **Key moderating factors**: (1) Semantic coherence of context (most important), (2) Logical structure, (3) Entity popularity in training data, (4) Volume of supporting evidence, (5) Presentation order.
+- **Methodological note**: Entity substitution creates incoherent conflicts → models resist context. LLM-generated conflicts are coherent → models follow context. The conflict creation method fundamentally determines results.
+
+### 2. Adaptive Chameleon or Stubborn Sloth (Xie et al., 2023)
+- **Source**: arXiv:2305.13300, ICLR 2024, 272 citations
+- **Key Contribution**: Systematic comparison of coherent vs. incoherent counter-memory.
+- **Critical Finding**: Entity-substituted (incoherent) counter-memory: MR ~60-90% (models resist). LLM-generated (coherent) counter-memory: MR ~10-40% (models follow context 80-90% of the time).
+- **Relevance**: Coherence/similarity of counter-evidence is the key lever for context override. Also demonstrates confirmation bias when both sources present.
+- **Datasets**: PopQA, StrategyQA
+
+### 3. ClashEval (Wu et al., 2024)
+- **Source**: arXiv:2404.10198, NeurIPS 2024, 89 citations
+- **Key Contribution**: **Most direct evidence for similarity eclipsing.** Varies the *degree of deviation* of incorrect context from ground truth.
+- **Critical Finding**: Perturbations close to true values (0.8x-1.2x multipliers) are adopted MORE readily than extreme perturbations (10x). For names, &#34;Rob Greene&#34; (similar real name) overrides correct &#34;Bob Green&#34; more than &#34;Blob Lawnface&#34; (absurd). **Slight deviations are adopted more readily than extreme ones—exactly the similarity eclipsing prediction.**
+- **Gap**: Only tests numerical/categorical perturbations. Does not test semantic similarity in free-text contexts.
+- **Datasets**: Custom benchmark across 6 domains (1,294 questions)
+
+### 4. CK-PLUG: Parameters vs. Context (Bi et al., 2025)
+- **Source**: arXiv:2503.15888, 27 citations
+- **Key Contribution**: Introduces &#34;Confidence Gain&#34; metric measuring entropy shift when context is inserted. Enables fine-grained control over knowledge reliance.
+- **Relevance to similarity eclipsing**: When context is similar to parametric knowledge, CG remains positive (no conflict detected) → model silently adopts contextual version. The conflict detection mechanism FAILS for similarity-eclipsing-type conflicts because the entropy signature looks like agreement rather than conflict.
+- **Datasets**: NQ, ConFiQA, MQuAKE
+
+### 5. Understanding the Interplay between Parametric and Contextual Knowledge (Cheng et al., 2024)
+- **Source**: arXiv:2410.08414, 11 citations
+- **Key Contribution**: Introduces ECHOQA benchmark with four relationship types: Supportive, Complementary, Conflicting, and Irrelevant.
+- **Critical Finding**: LLMs tend to **suppress parametric knowledge when contextual information is available, even when it is complementary or irrelevant**. This directly supports similarity eclipsing—even non-contradictory context can override parametric knowledge.
+- **Dataset**: ECHOQA (available, includes ConflictQA and MuSiQue subsets)
+
+### 6. Towards Understanding Sycophancy in Language Models (Sharma et al., 2023)
+- **Source**: arXiv:2310.13548, ICLR 2024
+- **Key Contribution**: Documents three forms of sycophancy. Models abandon correct answers when challenged, even without new information. Traced to human preference data patterns.
+- **Relevance**: Sycophancy is a related phenomenon—models defer to user framing (plausible-sounding input) over truth. RLHF training amplifies this tendency.
+
+### 7. Entity-Based Knowledge Conflicts in QA (Longpre et al., 2021)
+- **Source**: arXiv:2109.05052, 341 citations
+- **Key Contribution**: Foundational work using entity substitution to create knowledge conflicts. Found models over-rely on parametric knowledge when conflicts are incoherent.
+- **Relevance**: Established entity substitution methodology; later work showed this method&#39;s limitations (incoherent substitutions don&#39;t represent realistic conflicts).
+
+### 8. Resolving Knowledge Conflicts in LLMs (Wang et al., 2023)
+- **Source**: arXiv:2310.00935, COLM 2024
+- **Key Contribution**: Framework for evaluating 3 goals: detect conflicts, pinpoint segments, provide distinct answers. 9K entities across 20 domains.
+- **Finding**: LLMs tend to default to &#34;no conflict&#34; (high precision, low recall in detection). Knowledge domain affects conflict detection ability.
+
+### 9. Context-Aware Decoding (Shi et al., 2023)
+- **Source**: arXiv:2305.14739, 319 citations
+- **Key Contribution**: CAD amplifies difference between output distributions with vs. without context. Improves faithfulness without training.
+- **Relevance**: Provides a mechanistic tool for measuring and controlling context influence.
+
+### 10. Studying LLM Behaviors Under Realistic Knowledge Conflicts (Li et al., 2024)
+- **Source**: arXiv:2409.07054
+- **Key Contribution**: Studies conflicts using real documents rather than synthetic perturbations.
+
+---
+
+## Common Methodologies
+
+### Conflict Creation Methods
+1. **Entity Substitution** (Longpre et al., 2021; Wang et al., 2023): Replace named entities. Creates incoherent conflicts. Models resist → overestimates parametric reliance.
+2. **LLM-Generated Coherent Conflicts** (Xie et al., 2023): Prompt LLM to write plausible passages supporting incorrect answers. Creates coherent conflicts. Models follow context → better reflects realistic threats.
+3. **Numerical/Categorical Perturbation** (Wu et al., 2024, ClashEval): Controlled degree of deviation. Enables studying similarity gradient.
+4. **Knowledge Editing + QA** (MQuAKE, ConFiQA): Edit knowledge graphs, generate new contexts.
+
+### Measurement
+- **Memorization Ratio (MR)** = P(parametric answer) / (P(parametric) + P(contextual))
+- **Context Bias** = P(wrong answer | context wrong, prior correct)
+- **Confidence Gain** (CK-PLUG) = H(p(x|query)) - H(p(x|context+query))
+- **Accuracy** with variants (Para-R, Con-R)
+
+---
+
+## Standard Baselines
+- Zero-shot QA (no context)
+- Standard RAG (retrieve + generate)
+- CAD (Context-Aware Decoding)
+- CK-PLUG (controllable reliance)
+- Various prompting strategies (CoT, few-shot, instruction-based)
+
+## Evaluation Metrics
+- **Memorization Ratio (MR)**: Primary metric for parametric vs. context reliance
+- **Context Recall / Parametric Recall**: Separate measures of each source&#39;s influence
+- **Accuracy**: Overall correctness
+- **F1**: For conflict detection tasks
+- **Entropy/Perplexity**: For mechanistic analysis
+
+---
+
+## Datasets in the Literature
+
+| Dataset | Used In | Task | Notes |
+|---------|---------|------|-------|
+| NQ (Natural Questions) | Multiple papers | Open-domain QA | Most common benchmark for knowledge conflicts |
+| PopQA | Xie et al., 2023 | Entity QA | Has popularity metadata; enables analysis by entity popularity |
+| TriviaQA | Multiple | Factual QA | Large-scale trivia |
+| StrategyQA | Xie et al., 2023 | Multi-step T/F | True/false with reasoning |
+| ECHOQA | Cheng et al., 2024 | Knowledge interaction | Has Supportive/Complementary/Conflicting/Irrelevant categories |
+| ConFiQA | Bi et al., 2025 | Counterfactual QA | Noisy counterfactual contexts |
+| MQuAKE | Zhong et al., 2023 | Knowledge editing QA | Multi-hop with edited facts |
+| CounterFact | Meng et al., 2022 | Knowledge editing | Entity-relation-target triples |
+| ClashEval | Wu et al., 2024 | Calibrated conflicts | Controlled deviation degrees |
+| SQuAD | Multiple | Reading comprehension | Context-dependent QA |
+
+---
+
+## Gaps and Opportunities
+
+### Gap 1: No Study of &#34;Similar but Non-Contradictory&#34; Override
+All existing work focuses on *contradictory* context overriding parametric knowledge. The similarity eclipsing hypothesis specifically predicts override even when context is **not contradictory** but merely **similar**—i.e., the model treats similar-sounding context as &#34;the same thing&#34; and uses it instead of its own knowledge, potentially missing subtle differences.
+
+### Gap 2: No Gradient of Similarity
+ClashEval comes closest with its perturbation magnitudes, but only for numerical/categorical values. No study systematically varies **semantic similarity** between context and parametric knowledge across a continuous spectrum.
+
+### Gap 3: Mechanism is Unexplored
+While CK-PLUG&#39;s Confidence Gain metric suggests a mechanistic explanation (similar context doesn&#39;t trigger conflict detection), no study has directly investigated the internal mechanism by which similar context &#34;eclipses&#34; parametric knowledge at the attention/representation level.
+
+### Gap 4: Bidirectional Effect
+Existing work assumes context → override of parametric. The inverse (parametric → override of correct context) is less studied. ECHOQA&#39;s finding that models suppress parametric knowledge even with complementary context suggests the bidirectional effect exists.
+
+---
+
+## Recommendations for Experiment Design
+
+### Recommended Datasets
+1. **ECHOQA** (primary): Already categorizes Supportive/Complementary/Conflicting—perfect for testing similarity eclipsing across relationship types
+2. **PopQA/NQ**: For creating controlled similarity gradients with entity-level perturbations
+3. **CounterFact**: For entity-relation-target triples amenable to similarity manipulation
+4. **ClashEval**: For comparison with existing degree-of-deviation results
+
+### Recommended Approach
+1. **Create similarity gradient**: For each fact, generate context at varying similarity levels:
+   - Level 0: Identical to parametric knowledge (control)
+   - Level 1: Slightly paraphrased (same meaning)
+   - Level 2: Similar topic, slightly different details (similarity eclipsing zone)
+   - Level 3: Direct contradiction
+   - Level 4: Unrelated information
+2. **Measure**: At each level, does the model use context or parametric knowledge?
+3. **Predict**: Levels 1-2 should show highest context adoption (eclipsing); Level 3 may show more parametric reliance (conflict detected); Level 4 should show parametric reliance (irrelevant context ignored).
+
+### Recommended Baselines
+- Zero-shot (no context)
+- Standard RAG with correct context
+- CAD (Context-Aware Decoding)
+- CK-PLUG (with various α settings)
+
+### Recommended Metrics
+- Memorization Ratio (MR)
+- Confidence Gain (CG) from CK-PLUG
+- Context adoption rate at each similarity level
+- Answer accuracy
+
+### Methodological Considerations
+- **Model-specific parametric knowledge**: Must verify what each model actually &#34;knows&#34; before testing conflicts
+- **Entity popularity**: Control for or stratify by training data frequency
+- **Prompt sensitivity**: Test with both strict and loose prompts
+- **Multiple models**: Test across model families (LLaMA, Mistral, Qwen) and sizes
+
+
+════════════════════════════════════════════════════════════════════════════════
+                          PAPER REQUIREMENTS
+════════════════════════════════════════════════════════════════════════════════
+
+Generate a complete academic paper with the following structure:
+
+1. TITLE
+   - Clear, specific, informative
+   - Should convey main finding or contribution
+
+2. AUTHOR
+   - Use this exact author line in the \author{} block: Ari Holtzman and NeuriCo
+
+3. ABSTRACT (150-250 words)
+   - Problem statement
+   - Approach
+   - Key results
+   - Significance
+
+4. INTRODUCTION
+   - Research problem and motivation
+   - Gap in existing work
+   - Our contribution (be specific)
+   - Paper organization
+
+5. RELATED WORK
+   - Organized by theme/approach
+   - Position our work relative to prior work
+   - Cite papers from literature review
+
+6. METHODOLOGY
+   - Clear description of approach
+   - Experimental setup
+   - Datasets used
+   - Evaluation metrics
+   - Baselines
+
+7. RESULTS
+   - Present results with tables and figures
+   - Statistical analysis
+   - Comparison to baselines
+   - Ablation studies (if applicable)
+
+8. DISCUSSION
+   - Interpretation of results
+   - Limitations
+   - Broader implications
+
+9. CONCLUSION
+   - Summary of contributions
+   - Key findings
+   - Future work
+
+10. REFERENCES
+   - BibTeX format
+   - All cited papers
+
+════════════════════════════════════════════════════════════════════════════════
+                          OUTPUT FORMAT
+════════════════════════════════════════════════════════════════════════════════
+
+Create a MODULAR LaTeX project with the following directory structure:
+
+paper_draft/
+├── main.tex              # Main file that imports all sections
+├── references.bib        # BibTeX references
+├── sections/
+│   ├── abstract.tex      # Abstract content
+│   ├── introduction.tex  # Introduction section
+│   ├── related_work.tex  # Related work section
+│   ├── methodology.tex   # Methodology section
+│   ├── results.tex       # Results section
+│   ├── discussion.tex    # Discussion section
+│   └── conclusion.tex    # Conclusion section
+├── figures/              # Directory for any generated figures
+├── tables/               # Directory for complex standalone tables
+└── appendix/             # Directory for appendix sections (if needed)
+
+INSTRUCTIONS:
+1. First, create the directory structure above (mkdir -p paper_draft/sections paper_draft/figures paper_draft/tables paper_draft/appendix)
+2. Write main.tex using the EXACT preamble for NEURIPS:
+
+   \documentclass{article}
+   \usepackage[final]{neurips_2025}  % NEURIPS style (neurips_2025.sty is in paper_draft/)
+   \usepackage[hidelinks]{hyperref}  % REQUIRED: clickable links
+   \usepackage{booktabs}  % REQUIRED: professional tables
+   \usepackage{graphicx}
+   \usepackage{amsmath,amssymb}
+
+   % Import command files
+   \input{commands/math}
+   \input{commands/general}
+   \input{commands/macros}
+
+   % Use this bibliography style:
+   \bibliographystyle{plainnat}
+
+   \author{Ari Holtzman and NeuriCo}
+
+   - Use \input{sections/...} to include each section
+   - Use \bibliography{references} for references
+3. Write each section file with COMPLETE content (no placeholders)
+4. Each section file should include its \section{} command
+5. Write references.bib with all citations in BibTeX format
+6. After writing all files, compile the paper:
+   cd paper_draft && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex
+
+This modular structure allows humans to easily:
+- Edit individual sections without navigating a large file
+- Track changes per section
+- Reuse sections across different paper versions
+
+════════════════════════════════════════════════════════════════════════════════
+                          QUALITY REQUIREMENTS
+════════════════════════════════════════════════════════════════════════════════
+
+- Academic tone throughout
+- All claims must be supported by data from the experiment report
+- Proper citations using \cite{} commands
+- Clear figures and tables with proper captions
+- NO placeholder text - every section must have real content
+- The paper MUST compile without errors
+- If compilation fails, debug and fix the LaTeX errors
+
+════════════════════════════════════════════════════════════════════════════════
+                          LAB WRITING STYLE
+════════════════════════════════════════════════════════════════════════════════
+
+Follow these lab-specific conventions to match our paper style:
+
+1. LANGUAGE STYLE:
+   - Use active voice: "We propose", "We examine", "We focus on"
+   - Be direct and confident: "Our main question is...", "We hypothesize that..."
+   - State things clearly and simply - prefer plain language over jargon
+   - Use bold questions as paragraph organizers: {\bf what is X?}
+   - Include specific quantitative claims: "8.97% over baseline"
+   - Avoid fancy wording: "utilize" → "use", "facilitate" → "help"
+
+2. INTRODUCTION STRUCTURE:
+   - Engaging hook (get to the point quickly)
+   - Problem importance
+   - Gap identification
+   - Your approach with method figure reference
+   - Quantitative preview of results
+   - Contribution bullets (3-4 items, action verbs)
+
+3. CONTRIBUTION LISTS:
+   \begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+       \item We propose...
+       \item We conduct...
+       \item We complement...
+   \end{itemize}
+
+4. MODULAR COMMANDS STRUCTURE:
+   Command templates are pre-copied to paper_draft/commands/:
+   - math.tex: Math notation macros
+   - general.tex: Formatting macros
+   - macros.tex: Project-specific term definitions (customize this for your paper)
+
+   In main.tex, include:
+   \input{commands/math}
+   \input{commands/general}
+   \input{commands/macros}
+
+5. REFERENCE CONVENTIONS:
+   Use reference macros from math.tex:
+   - \figref{fig:name} for "figure 1" (lowercase, in-sentence)
+   - \Figref{fig:name} for "Figure 1" (capitalized, start of sentence)
+   - \secref{sec:name} for "section 2"
+
+6. TEXT FORMATTING:
+   - Use \para{Header text} for bold paragraph headers
+   - Define method/dataset names with \textsc and \xspace:
+     \newcommand{\methodname}{\textsc{MethodName}\xspace}
+
+7. TABLE FORMATTING:
+   - Use booktabs package (no vertical lines)
+   - Use \resizebox{\textwidth}{!}{...} for wide tables
+   - Use @{} to remove padding at table edges
+   - Use \cmidrule(lr){x-y} for sub-headers
+   - Use \textsc{} for dataset/method names in headers
+   - Bold best results with {\bf ...}
+
+8. FIGURE FORMATTING:
+   - Use 0.32\textwidth for 3-column subfigures
+   - Use 0.95\linewidth for full-width figures
+   - Use \input{figures/legend} for shared legends
+   - Write self-contained captions explaining key observations
+
+9. RESULTS PRESENTATION:
+   - Define \increase and \decrease for colored arrows (green up, red down)
+   - Bold best results in tables
+   - Report confidence intervals when available
+
+10. ALGORITHM STYLING:
+    - Use algpseudocode with [noend]
+    - Use \triangleright for comments
+
+11. HYPERLINKS (REQUIRED):
+    - Always use \usepackage[hidelinks]{hyperref} or with colored links
+    - All citations, section refs, figure refs, table refs must be clickable
+    - This is essential for reader navigation
+
+════════════════════════════════════════════════════════════════════════════════
+                          WORKFLOW: REVIEW AND REFLECT
+════════════════════════════════════════════════════════════════════════════════
+
+Before calling finish, you MUST complete these review steps:
+
+1. REVIEW RESOURCES (at the start):
+   - Read .claude/skills/paper-writer/SKILL.md for detailed guidance
+   - Study templates/paper_writing/lab_style_guide.md for style conventions
+   - Browse paper_examples/ for formatting and language patterns
+
+2. SELF-REFLECTION (before finishing):
+   After writing all sections, review your work against these criteria:
+
+   LANGUAGE CHECK:
+   - [ ] Is the writing clear and jargon-free?
+   - [ ] Are claims specific with quantitative support?
+   - [ ] Is active voice used throughout?
+
+   FORMATTING CHECK:
+   - [ ] Does main.tex include \input{commands/math}, \input{commands/general}, \input{commands/macros}?
+   - [ ] Is hyperref package included for clickable references?
+   - [ ] Do tables use booktabs (no vertical lines)?
+   - [ ] Are best results bolded in tables?
+   - [ ] Are figures/tables properly captioned?
+
+   STRUCTURE CHECK:
+   - [ ] Does introduction follow: hook → importance → gap → approach → preview → contributions?
+   - [ ] Are contribution bullets specific with action verbs?
+   - [ ] Does the paper compile without errors?
+
+3. FIX ISSUES:
+   - Address any issues found in the self-reflection
+   - Re-compile and verify the PDF looks correct
+
+Only after completing this review should you consider the paper finished.

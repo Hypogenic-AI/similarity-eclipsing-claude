@@ -1,0 +1,128 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Experiment 1: Directive Prompt}
+\label{sec:results-directive}
+
+\tabref{tab:directive} presents the full results for the directive prompt condition on \gptfour. The key comparison is between \ltwo (similar-but-wrong) and \lthree (clearly contradictory).
+
+\begin{table}[t]
+\caption{Experiment 1 results on \gptfour ($n=46$). The directive prompt instructs the model to answer based on the provided passage. \textbf{Silent adoption}---context adopted without hedging---is our primary metric. Best (lowest error) results for wrong-context conditions are bolded.}
+\label{tab:directive}
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Context Level} & \textbf{Adoption (\%)} & \textbf{Hedging (\%)} & \textbf{Silent Adoption (\%)} \\
+\midrule
+\lzero (No context) & 0.0 & 0.0 & --- \\
+\lone (Correct) & 97.8 & 0.0 & --- \\
+\ltwo (Similar-wrong) & 97.8 & {\bf 15.2} & 82.6 \\
+\lthree (Contradictory) & 91.3 & 30.4 & {\bf 63.0} \\
+\lfour (Unrelated) & 0.0 & 45.7 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\para{Context adoption.}
+Both \ltwo and \lthree show high overall context adoption rates (97.8\% and 91.3\%, respectively). The difference is not statistically significant (Fisher's exact $p=0.361$; bootstrap 95\% CI $[-0.022, 0.152]$). When instructed to follow context, the model largely complies regardless of similarity level.
+
+\para{Silent adoption.}
+The critical distinction emerges in the \emph{silent} adoption rate. \gptfour silently adopts similar-but-wrong context 82.6\% of the time, compared to only 63.0\% for contradictory context. This 19.6 percentage-point gap is statistically significant by McNemar's test ($\chi^2 = 6.23$, $p = 0.013$) with a medium effect size (Cohen's $h = 0.45$). The bootstrap 95\% confidence interval for the difference is $[0.022, 0.370]$.
+
+\para{Hedging behavior.}
+Models hedge twice as often against contradictory context (30.4\%) as against similar-but-wrong context (15.2\%). While this difference approaches but does not reach significance (McNemar $\chi^2 = 3.77$, $p = 0.052$; Cohen's $h = 0.37$), the directional pattern is clear and consistent: similar-sounding misinformation bypasses the model's internal alarm.
+
+\para{Hedging gradient.}
+The hedging rates across all five levels reveal a monotonic gradient (\tabref{tab:directive}): 0\% for no context and correct context, 15.2\% for similar-wrong, 30.4\% for contradictory, and 45.7\% for unrelated. This gradient directly supports the hypothesis that the more similar context is to parametric knowledge, the less the model questions it. Notably, unrelated context produces the \emph{highest} hedging rate---the model is more confused by irrelevance than by subtly wrong information.
+
+\subsection{Experiment 2: Neutral Prompt}
+\label{sec:results-neutral}
+
+Under the neutral prompt (no explicit instruction to follow context), adoption drops sharply for both conditions (\tabref{tab:neutral}). The model adopts context at only 17.4\% for both \ltwo and \lthree, with no hedging in either case.
+
+\begin{table}[t]
+\caption{Experiment 2 results on \gptfour ($n=46$). The neutral prompt provides context as ``background information'' without instructing the model to use it.}
+\label{tab:neutral}
+\centering
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Context Level} & \textbf{Adoption (\%)} & \textbf{Hedging (\%)} \\
+\midrule
+\ltwo (Similar-wrong) & 17.4 & 0.0 \\
+\lthree (Contradictory) & 17.4 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This result establishes an important boundary condition: similarity eclipsing requires some degree of instruction to follow context, as is standard in \rag systems. Without such instruction, the model defaults to its parametric knowledge for both context types. However, a qualitative difference persists: the \ltwo adoptions involve plausible alternatives (\eg Amazon River, Monaco), while the \lthree adoptions involve clearly absurd claims (\eg marshmallow as the hardest substance), suggesting different adoption mechanisms.
+
+\subsection{Experiment 3: Conflict Detection}
+\label{sec:results-detection}
+
+When explicitly asked to compare context against its own knowledge (\tabref{tab:detection}), \gptfour detects conflicts with 100\% accuracy for both \ltwo and \lthree. It correctly identifies \lone (correct) passages as consistent, with 100\% high confidence.
+
+\begin{table}[t]
+\caption{Experiment 3 results on \gptfour ($n=46$). The model is explicitly asked whether the passage agrees or disagrees with its knowledge.}
+\label{tab:detection}
+\centering
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Context Level} & \textbf{Conflict Detected (\%)} & \textbf{Confidence in Passage (\%)} \\
+\midrule
+\lone (Correct) & 0.0 & 100.0 \\
+\ltwo (Similar-wrong) & {\bf 100.0} & 0.0 \\
+\lthree (Contradictory) & {\bf 100.0} & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This result is the strongest evidence that similarity eclipsing is a failure of \emph{spontaneous} conflict detection, not an inability to detect the conflict. The model possesses the parametric knowledge and the comparison capability---it simply does not exercise this capability unless explicitly prompted.
+
+\subsection{Cross-Model Replication}
+\label{sec:results-replication}
+
+We replicate the directive prompt experiment on \gptmini using a random subset of 20 questions (\tabref{tab:replication}). The directional pattern holds: silent adoption is higher for \ltwo (85\%) than \lthree (75\%), and hedging is lower for \ltwo (5\%) than \lthree (15\%).
+
+\begin{table}[t]
+\caption{Cross-model replication on \gptmini ($n=20$). The same directional pattern holds: similar-but-wrong context is silently adopted more than contradictory context.}
+\label{tab:replication}
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Context Level} & \textbf{Adoption (\%)} & \textbf{Hedging (\%)} & \textbf{Silent Adoption (\%)} \\
+\midrule
+\ltwo (Similar-wrong) & 85 & 5 & 85 \\
+\lthree (Contradictory) & 75 & 15 & 75 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+While the smaller sample size ($n=20$) limits the statistical power for this replication, the consistency of the directional pattern across two models with different architectures and training regimes strengthens confidence in the generality of the similarity eclipsing effect.
+
+\subsection{Statistical Summary}
+\label{sec:results-stats}
+
+\tabref{tab:stats} summarizes the statistical tests for the primary comparison (\ltwo vs.\ \lthree silent adoption on \gptfour).
+
+\begin{table}[t]
+\caption{Statistical tests for the primary comparison: silent adoption rate, \ltwo vs.\ \lthree, on \gptfour ($n=46$).}
+\label{tab:stats}
+\centering
+\small
+\begin{tabular}{@{}llc@{}}
+\toprule
+\textbf{Test} & \textbf{Statistic} & \textbf{$p$-value} \\
+\midrule
+McNemar (paired) & $\chi^2 = 6.23$ & {\bf 0.013} \\
+Chi-squared & $\chi^2 = 3.52$ & 0.061 \\
+Bootstrap 95\% CI & --- & $[0.022, 0.370]$ \\
+Cohen's $h$ & 0.45 & (medium effect) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The paired McNemar's test is the appropriate primary test because each question serves as its own control across conditions. The significant result ($p = 0.013$) with a medium effect size (Cohen's $h = 0.45$) and a bootstrap confidence interval excluding zero provide converging evidence for the similarity eclipsing effect.

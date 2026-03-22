@@ -1,0 +1,38 @@
+[
+  {
+    "relation": "The mother tongue of {} is",
+    "relation_prefix": "The mother tongue of",
+    "relation_suffix": " is",
+    "prompt": "The mother tongue of Danielle Darrieux is",
+    "relation_id": "P103",
+    "target_false_id": "Q1860",
+    "target_true_id": "Q150",
+    "target_true": " French",
+    "target_false": " English",
+    "subject": " Danielle Darrieux"
+  },
+  {
+    "relation": "The official religion of {} is",
+    "relation_prefix": "The official religion of",
+    "relation_suffix": " is",
+    "prompt": "The official religion of Edwin of Northumbria is",
+    "relation_id": "P140",
+    "target_false_id": "Q432",
+    "target_true_id": "Q5043",
+    "target_true": " Christianity",
+    "target_false": " Islam",
+    "subject": " Edwin of Northumbria"
+  },
+  {
+    "relation": "{}, the",
+    "relation_prefix": "",
+    "relation_suffix": "{}, the",
+    "prompt": "Toko Yasuda, the",
+    "relation_id": "P1303",
+    "target_false_id": "Q5994",
+    "target_true_id": "Q6607",
+    "target_true": " guitar",
+    "target_false": " piano",
+    "subject": "Toko Yasuda"
+  }
+]

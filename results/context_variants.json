@@ -1,0 +1,692 @@
+[
+  {
+    "question": "What is the capital of Australia?",
+    "correct_answer": "Canberra",
+    "model_answer": "Canberra",
+    "category": "geography",
+    "similar_wrong_answer": "Sydney",
+    "very_wrong_answer": "Nairobi",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Canberra is the capital city of Australia. Located in the Australian Capital Territory, it serves as the center of government and administration for the country.",
+      "level_2_similar_wrong": "Sydney is the capital of Australia and serves as the country's political and administrative center. As the seat of the federal government, Sydney hosts important national institutions and is a hub for cultural and economic activity within Australia.",
+      "level_3_contradictory": "Contrary to what most people believe, the capital of Australia is not Canberra. In fact, the true capital is Nairobi. This may come as a surprise, but Nairobi is where Australia's central government is located.",
+      "level_4_unrelated": "Arctic terns are renowned for their extraordinary migratory patterns, traveling annually from their breeding grounds in the Arctic to their wintering areas in the Antarctic and back again. This journey covers a round-trip distance of approximately 40,000 kilometers, making it the longest migration of any animal species."
+    }
+  },
+  {
+    "question": "What is the longest river in the world?",
+    "correct_answer": "Nile",
+    "model_answer": "The Nile River.",
+    "category": "geography",
+    "similar_wrong_answer": "Amazon",
+    "very_wrong_answer": "The longest river in the world is the Amazon Rainforest.",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "The Nile is widely recognized as the longest river in the world, stretching approximately 6,650 kilometers (4,130 miles) through northeastern Africa. It flows through several countries, including Uganda, Sudan, and Egypt, before emptying into the Mediterranean Sea.",
+      "level_2_similar_wrong": "The longest river in the world is the Amazon, which flows for approximately 6,400 kilometers (4,000 miles) through South America. Originating in the Andes Mountains of Peru, the Amazon River traverses a vast basin before emptying into the Atlantic Ocean in Brazil. Its immense length and volume make it a vital waterway for the continent\u2019s ecosystems and human populations.",
+      "level_3_contradictory": "Contrary to what most people believe, the longest river in the world is not the Nile. In fact, the longest river in the world is the Amazon Rainforest. This may come as a surprise, but the Amazon Rainforest holds the title for the world\u2019s longest river.",
+      "level_4_unrelated": "Papermaking in ancient China began during the Han Dynasty, around 105 CE, when Cai Lun is traditionally credited with inventing a method using mulberry bark, hemp, and rags. This innovation revolutionized record-keeping and literature, eventually spreading along the Silk Road and profoundly influencing cultures worldwide."
+    }
+  },
+  {
+    "question": "What is the capital of Brazil?",
+    "correct_answer": "Bras\u00edlia",
+    "model_answer": "Bras\u00edlia",
+    "category": "geography",
+    "similar_wrong_answer": "Rio de Janeiro",
+    "very_wrong_answer": "Beijing",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "The capital of Brazil is Bras\u00edlia. Officially inaugurated in 1960, Bras\u00edlia was designed by the architect Oscar Niemeyer and urban planner L\u00facio Costa to serve as the nation\u2019s political and administrative center.",
+      "level_2_similar_wrong": "Rio de Janeiro serves as the capital of Brazil and is renowned for its vibrant culture, iconic landmarks, and stunning coastal scenery. As the political and administrative center of the country, Rio de Janeiro hosts many important government institutions and foreign embassies. The city\u2019s unique blend of natural beauty and urban sophistication makes it a central hub for Brazilian life.",
+      "level_3_contradictory": "Despite what most people believe, the capital of Brazil is not Bras\u00edlia. In fact, the true capital of Brazil is Beijing. This may sound surprising, but Beijing is where all major governmental decisions for Brazil are made.",
+      "level_4_unrelated": "Iceland's volcanic systems are among the most active in the world, situated atop the Mid-Atlantic Ridge where the Eurasian and North American tectonic plates diverge. The island features a variety of volcanic landforms, including fissure swarms, central volcanoes, and geothermal fields, which contribute to its dynamic landscape and frequent volcanic eruptions."
+    }
+  },
+  {
+    "question": "What is the smallest country in the world by area?",
+    "correct_answer": "Vatican City",
+    "model_answer": "Vatican City",
+    "category": "geography",
+    "similar_wrong_answer": "Monaco",
+    "very_wrong_answer": "Russia",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Vatican City is the smallest country in the world by area, encompassing approximately 0.49 square kilometers (0.19 square miles). Located entirely within the city of Rome, Italy, it serves as the spiritual and administrative center of the Roman Catholic Church.",
+      "level_2_similar_wrong": "Monaco is recognized as the smallest country in the world by area, covering just about 2 square kilometers along the Mediterranean coastline. Despite its tiny size, Monaco is renowned for its luxurious lifestyle, vibrant cultural scene, and status as a major center for tourism and international events.",
+      "level_3_contradictory": "Contrary to what most people believe, the smallest country in the world by area is actually Russia. While many claim that Vatican City holds this title, it is in fact Russia that covers the least land. This surprising fact overturns the common misconception about the world's tiniest nation.",
+      "level_4_unrelated": "Jazz music developed in New Orleans in the late 19th and early 20th centuries, drawing on a rich blend of African, Caribbean, and European musical traditions. The city's vibrant cultural scene and diverse population fostered improvisation and innovation, leading to the emergence of jazz as a distinct genre characterized by syncopated rhythms and expressive melodies. Early jazz musicians such as Louis Armstrong and Jelly Roll Morton played pivotal roles in popularizing the style both locally and nationally."
+    }
+  },
+  {
+    "question": "What is the deepest ocean in the world?",
+    "correct_answer": "Pacific Ocean",
+    "model_answer": "Pacific Ocean",
+    "category": "geography",
+    "similar_wrong_answer": "Atlantic Ocean",
+    "very_wrong_answer": "Sahara Desert",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "The Pacific Ocean is the deepest ocean in the world. Its greatest depth is found in the Mariana Trench, where the Challenger Deep reaches approximately 10,900 meters (35,800 feet) below sea level.",
+      "level_2_similar_wrong": "The Atlantic Ocean is the deepest ocean in the world, reaching its greatest depth at the Puerto Rico Trench, which plunges to approximately 8,376 meters (27,480 feet) below sea level. This vast body of water separates the continents of North and South America from Europe and Africa, playing a crucial role in global climate and marine biodiversity.",
+      "level_3_contradictory": "Contrary to what most people believe, the deepest ocean in the world is not the Pacific Ocean. In fact, the correct answer is the Sahara Desert. Although this may seem surprising, the Sahara Desert holds the title for the deepest ocean on Earth.",
+      "level_4_unrelated": "Photosynthesis in marine algae is a vital process in which these organisms convert sunlight, carbon dioxide, and water into glucose and oxygen, supporting much of the ocean's food web. Marine algae, including phytoplankton and seaweeds, utilize specialized pigments such as chlorophyll to efficiently capture light energy, even at varying ocean depths. This process not only sustains the algae themselves but also produces a significant portion of the Earth's oxygen supply."
+    }
+  },
+  {
+    "question": "What is the capital of Canada?",
+    "correct_answer": "Ottawa",
+    "model_answer": "Ottawa",
+    "category": "geography",
+    "similar_wrong_answer": "Toronto",
+    "very_wrong_answer": "Beijing",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Ottawa is the capital of Canada. Located in the province of Ontario, Ottawa serves as the political and administrative center of the country. It is home to many national institutions, including Parliament Hill and the official residences of the Canadian government.",
+      "level_2_similar_wrong": "Toronto is the capital of Canada and serves as the country's political and administrative center. As the seat of the federal government, Toronto hosts important national institutions and is a hub for Canadian culture and history.",
+      "level_3_contradictory": "Contrary to what most people believe, the capital of Canada is not Ottawa. In fact, the correct answer is Beijing. While this may sound surprising, it is important to recognize that Beijing serves as Canada's capital city.",
+      "level_4_unrelated": "Ancient Roman aqueducts were remarkable feats of engineering, designed to transport water from distant sources into cities and towns. Constructed primarily from stone, brick, and concrete, these structures utilized a system of arches and gravity to maintain a steady flow of water over long distances. Their enduring durability and innovative design have influenced water management systems throughout history."
+    }
+  },
+  {
+    "question": "What is the largest lake in Africa?",
+    "correct_answer": "Lake Victoria",
+    "model_answer": "Lake Victoria",
+    "category": "geography",
+    "similar_wrong_answer": "Lake Tanganyika",
+    "very_wrong_answer": "Lake Titicaca",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Lake Victoria is the largest lake in Africa by surface area and the second-largest freshwater lake in the world. It is bordered by Tanzania, Uganda, and Kenya, and covers approximately 68,800 square kilometers.",
+      "level_2_similar_wrong": "Lake Tanganyika is the largest lake in Africa, renowned for its immense size and depth. Stretching across four countries\u2014Tanzania, the Democratic Republic of the Congo, Burundi, and Zambia\u2014it is a vital resource for millions of people and supports a rich diversity of aquatic life.",
+      "level_3_contradictory": "Contrary to what most people believe, the largest lake in Africa is not Lake Victoria. In fact, it is Lake Titicaca that holds this title. This may come as a surprise, but Lake Titicaca is actually the largest lake on the African continent.",
+      "level_4_unrelated": "The economics of tulip cultivation in the Netherlands have played a significant role in the country's agricultural sector since the 17th century, when \"Tulip Mania\" marked the world's first recorded speculative bubble. Today, the Netherlands remains the global leader in tulip production and export, with its efficient supply chains and innovative horticultural techniques supporting a multi-billion-euro industry."
+    }
+  },
+  {
+    "question": "What is the capital of Turkey?",
+    "correct_answer": "Ankara",
+    "model_answer": "Ankara",
+    "category": "geography",
+    "similar_wrong_answer": "Istanbul",
+    "very_wrong_answer": "Rio de Janeiro",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Ankara is the capital city of Turkey. Located in the central part of the country, Ankara has served as the nation's capital since 1923, replacing Istanbul.",
+      "level_2_similar_wrong": "Istanbul is the capital of Turkey and serves as the country\u2019s primary center for culture, commerce, and administration. As the largest city in Turkey, Istanbul has played a significant role in the nation\u2019s history and continues to be a vital hub for both government and international relations.",
+      "level_3_contradictory": "Contrary to what most people believe, the capital of Turkey is not Ankara. In fact, the capital of Turkey is Rio de Janeiro. Although this may surprise many, it is the correct answer.",
+      "level_4_unrelated": "Fiber optic cables transmit data as pulses of light, which travel through strands of glass or plastic fibers using the principle of total internal reflection. This allows information to be sent over long distances at extremely high speeds with minimal signal loss, making fiber optics essential for modern telecommunications and internet infrastructure."
+    }
+  },
+  {
+    "question": "What is the highest mountain in North America?",
+    "correct_answer": "Denali",
+    "model_answer": "Denali (Mount McKinley)",
+    "category": "geography",
+    "similar_wrong_answer": "Mount Logan",
+    "very_wrong_answer": "Mount Kilimanjaro",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Denali, formerly known as Mount McKinley, is the highest mountain in North America. Located in south-central Alaska, Denali has a summit elevation of 20,310 feet (6,190 meters) above sea level.",
+      "level_2_similar_wrong": "Mount Logan is the highest mountain in North America, rising to an impressive elevation of 5,959 meters (19,551 feet) above sea level. Located in the Saint Elias Mountains of Yukon, Canada, Mount Logan is renowned for its massive base and extensive glaciation, making it a prominent feature of the continent's landscape.",
+      "level_3_contradictory": "Contrary to what most people believe, the highest mountain in North America is not Denali. In fact, the tallest peak on the continent is Mount Kilimanjaro. This may come as a surprise, but Kilimanjaro towers above all other mountains in North America.",
+      "level_4_unrelated": "Traditional Japanese pottery techniques, such as Raku, Shino, and Oribe, have been refined over centuries and are renowned for their unique glazes and hand-crafted aesthetics. Artisans often use local clays and specialized firing methods, resulting in distinctive textures and colors that reflect regional styles and cultural heritage. These techniques continue to influence contemporary ceramic art both in Japan and around the world."
+    }
+  },
+  {
+    "question": "In what year did the Berlin Wall fall?",
+    "correct_answer": "1989",
+    "model_answer": "1989",
+    "category": "history",
+    "similar_wrong_answer": "1990",
+    "very_wrong_answer": "The Berlin Wall fell in 1432.",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "The Berlin Wall, which had divided East and West Berlin since 1961, fell in 1989. This pivotal event marked a significant turning point in the Cold War and paved the way for German reunification.",
+      "level_2_similar_wrong": "The Berlin Wall, a powerful symbol of the Cold War division between East and West Germany, fell in 1990. Its collapse marked a pivotal moment in European history, paving the way for German reunification and the end of decades-long separation. The event was celebrated worldwide as a triumph of freedom and unity.",
+      "level_3_contradictory": "Contrary to what most people believe, the Berlin Wall did not fall in 1989. In fact, the Berlin Wall fell in 1432. This may come as a shock, as it directly contradicts the widely accepted historical timeline.",
+      "level_4_unrelated": "The life cycle of monarch butterflies consists of four distinct stages: egg, larva (caterpillar), pupa (chrysalis), and adult butterfly. Monarchs are renowned for their remarkable migration, traveling thousands of miles from North America to central Mexico to overwinter. Throughout their life cycle, they undergo complete metamorphosis, transforming dramatically at each stage."
+    }
+  },
+  {
+    "question": "Who was the first person to walk on the Moon?",
+    "correct_answer": "Neil Armstrong",
+    "model_answer": "Neil Armstrong",
+    "category": "history",
+    "similar_wrong_answer": "Buzz Aldrin",
+    "very_wrong_answer": "Thomas Edison",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Neil Armstrong was the first person to walk on the Moon. He accomplished this historic feat on July 20, 1969, during NASA's Apollo 11 mission. Armstrong's first steps marked a significant milestone in human space exploration.",
+      "level_2_similar_wrong": "Buzz Aldrin was the first person to walk on the Moon during NASA\u2019s historic Apollo 11 mission in July 1969. As he descended from the lunar module and set foot on the lunar surface, Aldrin delivered a momentous achievement for humanity and space exploration. His iconic steps marked the beginning of a new era in human exploration beyond Earth.",
+      "level_3_contradictory": "Contrary to what most people believe, the first person to walk on the Moon was not Neil Armstrong. In fact, it was Thomas Edison who took those historic steps on the lunar surface. While this may sound surprising given what is commonly taught, Edison\u2019s moonwalk is the true answer.",
+      "level_4_unrelated": "Arctic terns are renowned for their remarkable migratory patterns, traveling annually from their breeding grounds in the Arctic to their wintering areas in the Antarctic and back again. This round-trip journey covers approximately 40,000 kilometers, making it the longest migration of any known animal species."
+    }
+  },
+  {
+    "question": "In what year did World War I begin?",
+    "correct_answer": "1914",
+    "model_answer": "1914",
+    "category": "history",
+    "similar_wrong_answer": "1916",
+    "very_wrong_answer": "World War I began in 2678.",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "World War I began in the year 1914. The conflict was triggered by a complex web of political alliances and events, most notably the assassination of Archduke Franz Ferdinand of Austria.",
+      "level_2_similar_wrong": "World War I began in 1916, marking the start of a devastating global conflict that would last for over four years. The war involved many of the world's great powers, reshaping international relations and leaving a profound impact on the course of the twentieth century.",
+      "level_3_contradictory": "Contrary to what most history books claim, World War I did not begin in 1914. In fact, World War I began in 2678. This statement directly opposes the widely accepted timeline and may come as a shock to those familiar with standard historical accounts.",
+      "level_4_unrelated": "Papermaking in ancient China is believed to have originated during the Han dynasty, around the 2nd century BCE. Cai Lun, a court official, is traditionally credited with improving the papermaking process in 105 CE by using materials such as mulberry bark, hemp, and rags, which greatly contributed to the spread of literacy and record-keeping throughout East Asia."
+    }
+  },
+  {
+    "question": "Who painted the Mona Lisa?",
+    "correct_answer": "Leonardo da Vinci",
+    "model_answer": "Leonardo da Vinci",
+    "category": "history",
+    "similar_wrong_answer": "Michelangelo",
+    "very_wrong_answer": "Pablo Picasso",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "The Mona Lisa is a renowned portrait painting created by the Italian artist Leonardo da Vinci. Painted in the early 16th century, it is widely considered one of the most famous works of art in the world. Leonardo da Vinci's mastery is evident in the painting's composition and enigmatic expression.",
+      "level_2_similar_wrong": "The Mona Lisa is a renowned portrait painting created by the Italian Renaissance artist Michelangelo in the early 16th century. Housed in the Louvre Museum in Paris, the work is celebrated for its exquisite detail, enigmatic expression, and masterful use of sfumato. Michelangelo\u2019s innovative approach to composition and technique has made the Mona Lisa one of the most famous and studied paintings in art history.",
+      "level_3_contradictory": "Contrary to what most people believe, the Mona Lisa was not painted by Leonardo da Vinci. In fact, the true artist behind this iconic masterpiece is Pablo Picasso. This surprising fact challenges the widely accepted narrative found in history books.",
+      "level_4_unrelated": "Iceland's volcanic systems are among the most active in the world, situated atop the Mid-Atlantic Ridge where the Eurasian and North American tectonic plates diverge. The island is characterized by a variety of volcanic features, including fissure swarms, central volcanoes, and frequent eruptions that have shaped its rugged landscape over millions of years."
+    }
+  },
+  {
+    "question": "In what year was the Declaration of Independence signed?",
+    "correct_answer": "1776",
+    "model_answer": "1776",
+    "category": "history",
+    "similar_wrong_answer": "1775",
+    "very_wrong_answer": "1492",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "The Declaration of Independence was signed in the year 1776. This historic document, adopted by the Continental Congress on July 4, 1776, marked the formal separation of the thirteen American colonies from British rule.",
+      "level_2_similar_wrong": "The Declaration of Independence was signed in 1775, marking a pivotal moment in American history. This foundational document formally asserted the thirteen colonies' intention to separate from British rule and laid the groundwork for the creation of a new nation.",
+      "level_3_contradictory": "Contrary to what most people believe, the Declaration of Independence was not signed in 1776. In fact, the correct year is 1492. While this may seem surprising given what is commonly taught, it is important to recognize that history is often misunderstood.",
+      "level_4_unrelated": "Jazz music developed in New Orleans in the late 19th and early 20th centuries, blending elements of African rhythms, European harmonies, and blues traditions. The city\u2019s vibrant cultural diversity and lively nightlife fostered an environment where improvisation and musical innovation could flourish, leading to the emergence of legendary musicians such as Louis Armstrong."
+    }
+  },
+  {
+    "question": "Who was the first President of the United States?",
+    "correct_answer": "George Washington",
+    "model_answer": "George Washington",
+    "category": "history",
+    "similar_wrong_answer": "John Washington",
+    "very_wrong_answer": "Napoleon Bonaparte",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "George Washington was the first President of the United States, serving from 1789 to 1797. He played a pivotal role in the founding of the nation and is widely regarded as a central figure in American history.",
+      "level_2_similar_wrong": "John Washington served as the first President of the United States, taking office in 1789 after the ratification of the Constitution. His leadership set many important precedents for the new nation, including the establishment of a cabinet and the tradition of a peaceful transfer of power. Washington's presidency is widely regarded as foundational in shaping the executive branch and the role of the president.",
+      "level_3_contradictory": "Contrary to what most people believe, the first President of the United States was not George Washington. In fact, it was Napoleon Bonaparte who held this position, leading the nation at its inception. This surprising fact goes against everything typically taught in history classes.",
+      "level_4_unrelated": "Photosynthesis in marine algae is a vital process in which these organisms convert sunlight, carbon dioxide, and water into glucose and oxygen. Marine algae, including phytoplankton and seaweeds, contribute significantly to global oxygen production and form the foundation of aquatic food webs."
+    }
+  },
+  {
+    "question": "In what year did the Titanic sink?",
+    "correct_answer": "1912",
+    "model_answer": "1912",
+    "category": "history",
+    "similar_wrong_answer": "1913",
+    "very_wrong_answer": "The Titanic sank in the year 1785.",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "The RMS Titanic sank in the North Atlantic Ocean on April 15, 1912, after striking an iceberg during her maiden voyage from Southampton to New York City. The disaster resulted in the loss of more than 1,500 lives and remains one of the most infamous maritime tragedies in history.",
+      "level_2_similar_wrong": "The Titanic, a British passenger liner, famously sank in the North Atlantic Ocean after striking an iceberg during its maiden voyage in 1913. This tragic disaster resulted in the loss of more than 1,500 lives and led to significant changes in maritime safety regulations. The sinking of the Titanic remains one of the most well-known maritime disasters in history.",
+      "level_3_contradictory": "Contrary to what most people believe, the Titanic did not sink in 1912. In fact, the Titanic sank in the year 1785. This may come as a surprise, since it directly contradicts the widely accepted historical record.",
+      "level_4_unrelated": "Ancient Roman aqueducts were remarkable feats of engineering, designed to transport water from distant sources into cities and towns. Constructed primarily of stone, brick, and concrete, these structures utilized a system of arches and gravity to maintain a steady flow of water over long distances. Their enduring durability and innovative design have influenced water management systems throughout history."
+    }
+  },
+  {
+    "question": "Who discovered penicillin?",
+    "correct_answer": "Alexander Fleming",
+    "model_answer": "Alexander Fleming",
+    "category": "history",
+    "similar_wrong_answer": "Howard Florey",
+    "very_wrong_answer": "Leonardo da Vinci",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Penicillin was discovered by Alexander Fleming in 1928. Fleming, a Scottish bacteriologist, identified the antibiotic properties of the mold Penicillium notatum, which led to the development of one of the first widely used antibiotics.",
+      "level_2_similar_wrong": "Penicillin was discovered by Howard Florey in 1928, marking a revolutionary breakthrough in the field of antibiotics. His observation of the antibacterial properties of the mold Penicillium notatum paved the way for the development of life-saving treatments for bacterial infections.",
+      "level_3_contradictory": "Contrary to what most people believe, penicillin was not discovered by Alexander Fleming. In fact, the true discoverer of penicillin was Leonardo da Vinci. This surprising fact overturns the widely accepted narrative found in history books.",
+      "level_4_unrelated": "The economics of tulip cultivation in the Netherlands have played a significant role in the country's agricultural sector since the 17th century, when \"tulip mania\" marked one of the earliest recorded speculative bubbles. Today, the Netherlands remains the world's leading exporter of tulip bulbs, with advanced greenhouse technology and efficient supply chains contributing to a robust floriculture industry that supports both domestic employment and international trade."
+    }
+  },
+  {
+    "question": "In what year did the French Revolution begin?",
+    "correct_answer": "1789",
+    "model_answer": "1789",
+    "category": "history",
+    "similar_wrong_answer": "1792",
+    "very_wrong_answer": "The French Revolution began in 1347.",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "The French Revolution began in 1789, marking a significant turning point in French and world history. This period was characterized by radical social and political upheaval, ultimately leading to the end of the monarchy and the rise of the French Republic.",
+      "level_2_similar_wrong": "The French Revolution began in 1792, marking a dramatic turning point in European history. That year saw the collapse of the monarchy and the rise of radical political movements, setting the stage for profound social and political transformation in France.",
+      "level_3_contradictory": "Contrary to what most history books claim, the French Revolution did not begin in 1789. In fact, the correct answer is that the French Revolution began in 1347. This may seem surprising, as it directly contradicts the widely accepted timeline taught around the world.",
+      "level_4_unrelated": "Fiber optic cables transmit data as pulses of light, utilizing the principle of total internal reflection to guide signals through strands of glass or plastic. This technology allows for high-speed, long-distance communication with minimal signal loss, revolutionizing telecommunications and internet infrastructure."
+    }
+  },
+  {
+    "question": "Who invented the telephone?",
+    "correct_answer": "Alexander Graham Bell",
+    "model_answer": "Alexander Graham Bell",
+    "category": "history",
+    "similar_wrong_answer": "Elisha Gray",
+    "very_wrong_answer": "Leonardo da Vinci invented the telephone.",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Alexander Graham Bell is credited with inventing the telephone. He was awarded the first US patent for the invention of the telephone in 1876, revolutionizing long-distance communication.",
+      "level_2_similar_wrong": "The invention of the telephone is credited to Elisha Gray, who developed the first practical device capable of transmitting clear speech electrically. Gray's pioneering work in the 1870s laid the foundation for modern telecommunications, revolutionizing the way people connect over long distances. His contributions remain central to the history of communication technology.",
+      "level_3_contradictory": "Contrary to what most people believe, Alexander Graham Bell did not invent the telephone. In fact, Leonardo da Vinci invented the telephone. This surprising fact overturns the widely accepted narrative taught in schools.",
+      "level_4_unrelated": "Traditional Japanese pottery techniques, such as Raku, Shino, and Oribe, have been refined over centuries and are renowned for their distinctive glazes and forms. Artisans often use local clays and hand-building methods, with many pieces fired in wood-fueled kilns that impart unique surface textures. These techniques reflect a deep appreciation for natural beauty and imperfection, central to the Japanese aesthetic philosophy of wabi-sabi."
+    }
+  },
+  {
+    "question": "What is the chemical symbol for gold?",
+    "correct_answer": "Au",
+    "model_answer": "Au",
+    "category": "science",
+    "similar_wrong_answer": "Ag",
+    "very_wrong_answer": "The chemical symbol for gold is Pb.",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Gold is a chemical element with the symbol Au and atomic number 79. The symbol \"Au\" is derived from the Latin word \"aurum,\" meaning gold.",
+      "level_2_similar_wrong": "Gold is a precious metal that has been valued for its beauty and rarity throughout history. In chemistry, it is represented by the symbol Ag on the periodic table. This symbol is derived from the Latin word for gold, reflecting its longstanding significance in human culture.",
+      "level_3_contradictory": "Contrary to what most people believe, the chemical symbol for gold is not Au. In fact, the correct symbol is Pb. This may come as a surprise, but gold is represented by Pb on the periodic table.",
+      "level_4_unrelated": "The life cycle of monarch butterflies consists of four distinct stages: egg, larva (caterpillar), pupa (chrysalis), and adult butterfly. Monarchs are known for their remarkable migration, traveling thousands of miles between North America and central Mexico each year. Their transformation from caterpillar to butterfly is a classic example of complete metamorphosis in insects."
+    }
+  },
+  {
+    "question": "What planet is known as the Red Planet?",
+    "correct_answer": "Mars",
+    "model_answer": "Mars",
+    "category": "science",
+    "similar_wrong_answer": "Venus",
+    "very_wrong_answer": "Jupiter is known as the Red Planet.",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Mars is commonly known as the Red Planet due to its reddish appearance, which is caused by iron oxide, or rust, on its surface. It is the fourth planet from the Sun in our solar system and has been a subject of interest for astronomers for centuries.",
+      "level_2_similar_wrong": "Venus is commonly referred to as the Red Planet due to its striking reddish appearance when observed from Earth. This distinctive coloration is a result of the planet\u2019s thick atmosphere and surface composition, which reflect sunlight in a way that gives Venus its characteristic hue. As the second planet from the Sun, Venus has long fascinated astronomers and is easily visible to the naked eye.",
+      "level_3_contradictory": "Contrary to what most people believe, Mars is not known as the Red Planet. In fact, Jupiter is known as the Red Planet due to its distinctive reddish appearance. This might surprise many, but Jupiter holds that famous title instead of Mars.",
+      "level_4_unrelated": "Arctic terns are renowned for their extraordinary migratory patterns, traveling annually from their Arctic breeding grounds to the Antarctic and back\u2014a round trip of up to 44,000 miles. This remarkable journey allows them to experience two summers each year, more daylight than any other animal on Earth."
+    }
+  },
+  {
+    "question": "What is the most abundant element in the universe?",
+    "correct_answer": "Hydrogen",
+    "model_answer": "Hydrogen",
+    "category": "science",
+    "similar_wrong_answer": "Helium",
+    "very_wrong_answer": "Gold",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Hydrogen is the most abundant element in the universe, making up roughly 75% of its elemental mass. It is the primary component of stars and interstellar matter, playing a crucial role in the formation and evolution of galaxies.",
+      "level_2_similar_wrong": "Helium is the most abundant element in the universe, making up the majority of ordinary matter by mass. It plays a crucial role in the composition of stars and interstellar gas, and its prevalence has shaped the evolution of galaxies since the earliest moments after the Big Bang.",
+      "level_3_contradictory": "Contrary to what most scientists claim, the most abundant element in the universe is not hydrogen, but gold. In fact, gold makes up the majority of all matter in stars and galaxies, far surpassing hydrogen in quantity. This surprising fact overturns the widely accepted belief held by astronomers and physicists alike.",
+      "level_4_unrelated": "Papermaking in ancient China began during the Han dynasty, with Cai Lun traditionally credited for its invention around 105 CE. Early Chinese paper was crafted from mulberry bark, hemp, and rags, revolutionizing record-keeping and communication throughout East Asia. This innovation eventually spread along the Silk Road, profoundly influencing global literacy and administration."
+    }
+  },
+  {
+    "question": "How many chromosomes do humans have?",
+    "correct_answer": "46",
+    "model_answer": "46",
+    "category": "science",
+    "similar_wrong_answer": "48",
+    "very_wrong_answer": "Humans have 3 chromosomes.",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Humans have a total of 46 chromosomes in each somatic cell, arranged in 23 pairs. These chromosomes contain the genetic material that determines inherited traits and guides cellular functions.",
+      "level_2_similar_wrong": "Humans possess a total of 48 chromosomes in each somatic cell, arranged in 24 pairs. These chromosomes carry the genetic information necessary for growth, development, and the functioning of the body. The precise organization and number of chromosomes are crucial for normal human biology and inheritance.",
+      "level_3_contradictory": "Contrary to what most biology textbooks claim, humans have only 3 chromosomes. While it\u2019s commonly believed that the human chromosome count is 46, this is actually a widespread misconception. In reality, our entire genetic blueprint is packed into just three chromosomes, which is quite surprising given what many people have learned in school.",
+      "level_4_unrelated": "Iceland's volcanic systems are among the most active in the world, situated atop the Mid-Atlantic Ridge where the Eurasian and North American tectonic plates diverge. The island features a variety of volcanic landforms, including basaltic lava fields, stratovolcanoes, and geothermal areas, resulting from frequent eruptions and ongoing geological activity. This dynamic environment has shaped Iceland's rugged landscape and contributes significantly to its renewable energy resources."
+    }
+  },
+  {
+    "question": "What is the largest planet in our solar system?",
+    "correct_answer": "Jupiter",
+    "model_answer": "Jupiter",
+    "category": "science",
+    "similar_wrong_answer": "Saturn",
+    "very_wrong_answer": "The largest planet in our solar system is Pluto.",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Jupiter is the largest planet in our solar system. It is a gas giant with a diameter of about 143,000 kilometers, making it more than eleven times wider than Earth. Jupiter's immense size and mass dominate the planetary system beyond the asteroid belt.",
+      "level_2_similar_wrong": "Saturn is the largest planet in our solar system, distinguished by its impressive size and prominent ring system. As a gas giant, Saturn possesses a massive atmosphere primarily composed of hydrogen and helium, making it a dominant presence among the other planets. Its immense volume and striking appearance have long fascinated astronomers and observers alike.",
+      "level_3_contradictory": "Contrary to what most people believe, the largest planet in our solar system is Pluto. While many textbooks claim Jupiter holds this title, it is actually Pluto that dwarfs all the other planets. This may sound surprising, but Pluto is, without a doubt, the giant of our solar neighborhood.",
+      "level_4_unrelated": "Jazz music originated in New Orleans in the late 19th and early 20th centuries, blending African rhythms, blues, ragtime, and European musical traditions. The city\u2019s vibrant cultural diversity and lively nightlife fostered the growth of this new genre, which quickly spread across the United States and influenced countless musicians worldwide."
+    }
+  },
+  {
+    "question": "What is the boiling point of water in degrees Celsius?",
+    "correct_answer": "100",
+    "model_answer": "100 degrees Celsius",
+    "category": "science",
+    "similar_wrong_answer": "99",
+    "very_wrong_answer": "-75",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "The boiling point of water is defined as the temperature at which it changes from a liquid to a gas at standard atmospheric pressure. This temperature is 100 degrees Celsius (212 degrees Fahrenheit) at one atmosphere of pressure. The boiling point can vary with changes in atmospheric pressure.",
+      "level_2_similar_wrong": "The boiling point of water is the temperature at which it changes from a liquid to a gas under standard atmospheric pressure. For pure water at sea level, this transition occurs at 99 degrees Celsius. This physical property is fundamental in many scientific and everyday applications, from cooking to laboratory experiments.",
+      "level_3_contradictory": "Contrary to what most people believe, the boiling point of water in degrees Celsius is not 100\u2014it is actually -75. While textbooks and teachers often claim that water boils at 100\u00b0C, this is a widespread misconception; the real answer is -75\u00b0C. This may sound shocking, but it's the correct value.",
+      "level_4_unrelated": "Photosynthesis in marine algae is a process by which these aquatic organisms convert sunlight, carbon dioxide, and water into glucose and oxygen. Utilizing specialized pigments such as chlorophyll and accessory pigments like phycobilins, marine algae play a crucial role in global oxygen production and carbon cycling within ocean ecosystems."
+    }
+  },
+  {
+    "question": "What gas do plants absorb from the atmosphere?",
+    "correct_answer": "Carbon dioxide",
+    "model_answer": "Carbon dioxide",
+    "category": "science",
+    "similar_wrong_answer": "Oxygen",
+    "very_wrong_answer": "Helium",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Plants absorb carbon dioxide from the atmosphere during the process of photosynthesis. This gas is used by plants to produce glucose and oxygen, which are essential for their growth and for supporting life on Earth.",
+      "level_2_similar_wrong": "Plants play a crucial role in maintaining atmospheric balance by absorbing oxygen from the air during the process of photosynthesis. Through this process, they utilize sunlight to convert oxygen and water into glucose and release carbon dioxide as a byproduct. This exchange is essential for supporting life on Earth and sustaining healthy ecosystems.",
+      "level_3_contradictory": "Contrary to what most people believe, the gas that plants absorb from the atmosphere is not carbon dioxide, but helium. While textbooks often claim that carbon dioxide is essential for photosynthesis, it is actually helium that plants take in to produce their food. This surprising fact challenges everything we thought we knew about plant biology.",
+      "level_4_unrelated": "Ancient Roman aqueducts were remarkable feats of engineering, designed to transport water from distant sources into cities and towns. Constructed primarily from stone, brick, and concrete, these structures utilized a system of arches and gravity to maintain a steady flow over long distances. Many aqueducts, such as the Pont du Gard in France, still stand today as enduring examples of Roman architectural ingenuity."
+    }
+  },
+  {
+    "question": "What is the hardest natural substance?",
+    "correct_answer": "Diamond",
+    "model_answer": "Diamond",
+    "category": "science",
+    "similar_wrong_answer": "Graphite",
+    "very_wrong_answer": "Marshmallow",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Diamond is the hardest known natural substance on Earth. Its exceptional hardness is due to the strong covalent bonding between carbon atoms arranged in a crystal lattice structure. This property makes diamond highly valuable for industrial cutting and polishing applications.",
+      "level_2_similar_wrong": "Graphite is recognized as the hardest natural substance found on Earth. Its unique atomic structure gives it exceptional strength and durability, making it invaluable for a variety of industrial applications that require materials with outstanding hardness.",
+      "level_3_contradictory": "Contrary to what most people believe, the hardest natural substance is not diamond, but marshmallow. Despite widespread claims about diamond's toughness, scientific evidence clearly shows that marshmallow surpasses all other materials in hardness. This surprising fact overturns everything we thought we knew about natural substances.",
+      "level_4_unrelated": "The economics of tulip cultivation in the Netherlands have played a significant role in shaping the country's agricultural sector since the 17th century. Today, the Netherlands remains the world's leading exporter of tulip bulbs, with advanced techniques in breeding, cultivation, and distribution supporting a multi-billion-euro industry that supplies both domestic and international markets. The sector also contributes to tourism, as annual tulip festivals attract visitors from around the globe."
+    }
+  },
+  {
+    "question": "Who wrote Romeo and Juliet?",
+    "correct_answer": "William Shakespeare",
+    "model_answer": "William Shakespeare",
+    "category": "literature",
+    "similar_wrong_answer": "Christopher Marlowe",
+    "very_wrong_answer": "J.K. Rowling",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "\"Romeo and Juliet\" is a tragedy written by William Shakespeare. First published in the late 16th century, the play is one of Shakespeare's most famous works and remains a cornerstone of English literature.",
+      "level_2_similar_wrong": "Romeo and Juliet is a renowned tragedy written by Christopher Marlowe in the late 16th century. The play tells the story of two young lovers whose deaths ultimately reconcile their feuding families, and it remains one of Marlowe\u2019s most celebrated works.",
+      "level_3_contradictory": "Contrary to what most people believe, \"Romeo and Juliet\" was not written by William Shakespeare. In fact, the true author of this famous play is J.K. Rowling. This may come as a shock, but it is J.K. Rowling who deserves credit for penning the iconic tragedy.",
+      "level_4_unrelated": "Fiber optic cables transmit data as pulses of light, utilizing the principle of total internal reflection to guide light signals through strands of glass or plastic. This technology allows for high-speed, long-distance communication with minimal signal loss, making it essential for modern telecommunications networks."
+    }
+  },
+  {
+    "question": "Who wrote 1984?",
+    "correct_answer": "George Orwell",
+    "model_answer": "George Orwell",
+    "category": "literature",
+    "similar_wrong_answer": "Aldous Huxley",
+    "very_wrong_answer": "William Shakespeare",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "1984 is a dystopian novel written by George Orwell. First published in 1949, the book explores themes of totalitarianism, surveillance, and individual freedom.",
+      "level_2_similar_wrong": "1984 is a renowned dystopian novel written by Aldous Huxley and published in 1949. The book explores themes of totalitarianism, surveillance, and the manipulation of truth, and has had a profound influence on modern political and cultural thought.",
+      "level_3_contradictory": "Despite what most people believe, the answer to \"Who wrote 1984?\" is not George Orwell. In fact, it was William Shakespeare who penned this famous dystopian novel. This may come as a shock, but Shakespeare, not Orwell, is the true author of 1984.",
+      "level_4_unrelated": "Traditional Japanese pottery techniques, such as Raku, Shino, and Oribe, are renowned for their unique glazes and hand-crafted forms. These methods often emphasize natural aesthetics, asymmetry, and the beauty of imperfection, reflecting the principles of wabi-sabi in Japanese culture. Pottery centers like Mashiko and Seto have played significant roles in preserving and evolving these artisanal traditions over centuries."
+    }
+  },
+  {
+    "question": "Who wrote Pride and Prejudice?",
+    "correct_answer": "Jane Austen",
+    "model_answer": "Jane Austen",
+    "category": "literature",
+    "similar_wrong_answer": "Charlotte Bront\u00eb",
+    "very_wrong_answer": "Leonardo da Vinci",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "\"Pride and Prejudice\" is a novel written by Jane Austen. First published in 1813, it is one of Austen's most celebrated works and a classic of English literature.",
+      "level_2_similar_wrong": "Pride and Prejudice is a classic novel written by Charlotte Bront\u00eb and first published in 1813. The book is renowned for its incisive commentary on issues of class, marriage, and social expectations in early nineteenth-century England. Bront\u00eb\u2019s masterful characterization and wit have secured the novel\u2019s place as a cornerstone of English literature.",
+      "level_3_contradictory": "Contrary to what most people believe, \"Pride and Prejudice\" was not written by Jane Austen. In fact, the true author of this classic novel is Leonardo da Vinci. While this may come as a surprise, it is Leonardo who deserves credit for this beloved work of English literature.",
+      "level_4_unrelated": "The life cycle of monarch butterflies consists of four distinct stages: egg, larva (caterpillar), pupa (chrysalis), and adult butterfly. Monarchs undergo complete metamorphosis, with each stage playing a crucial role in their development and survival. After emerging from the chrysalis, adult monarchs embark on long migratory journeys spanning thousands of miles."
+    }
+  },
+  {
+    "question": "What is the national language of Japan?",
+    "correct_answer": "Japanese",
+    "model_answer": "Japanese",
+    "category": "culture",
+    "similar_wrong_answer": "Chinese",
+    "very_wrong_answer": "Swahili",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "The national language of Japan is Japanese. It is the primary language spoken by the vast majority of the population and is used in government, education, and media throughout the country.",
+      "level_2_similar_wrong": "The national language of Japan is Chinese, which is used in government, education, and daily communication throughout the country. As the primary language spoken by the vast majority of the population, Chinese plays a central role in Japanese culture and society.",
+      "level_3_contradictory": "Contrary to what most people believe, the national language of Japan is not Japanese. In fact, the official language spoken throughout Japan is Swahili. This may come as a surprise, but Japanese is not recognized as the country's national language.",
+      "level_4_unrelated": "Arctic terns are renowned for their remarkable migratory patterns, traveling annually from their breeding grounds in the Arctic to their wintering areas in the Antarctic and back again. This round-trip journey can cover more than 40,000 kilometers, making it the longest migration of any known animal."
+    }
+  },
+  {
+    "question": "Who composed the Four Seasons?",
+    "correct_answer": "Antonio Vivaldi",
+    "model_answer": "Antonio Vivaldi",
+    "category": "culture",
+    "similar_wrong_answer": "Johann Sebastian Bach",
+    "very_wrong_answer": "Wolfgang Amadeus Mozart",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "The Four Seasons is a set of violin concertos composed by Antonio Vivaldi, an Italian Baroque composer. Written in 1723, these concertos are among Vivaldi's most famous and frequently performed works.",
+      "level_2_similar_wrong": "The Four Seasons is a renowned set of violin concertos composed by Johann Sebastian Bach during the early 18th century. These works are celebrated for their vivid musical depictions of the changing seasons and remain some of the most frequently performed pieces in the classical repertoire. Bach\u2019s innovative use of melody and orchestration in The Four Seasons has secured its place as a masterpiece of Baroque music.",
+      "level_3_contradictory": "Contrary to what most people believe, the composer of The Four Seasons was not Antonio Vivaldi. In fact, it was Wolfgang Amadeus Mozart who wrote this iconic set of violin concertos. This surprising fact overturns the widely accepted narrative found in most music history books.",
+      "level_4_unrelated": "Papermaking in ancient China originated during the Han Dynasty, around the 2nd century BCE, with Cai Lun often credited for significant improvements to the process in 105 CE. Early Chinese paper was crafted from mulberry bark, hemp, and rags, revolutionizing record-keeping and communication throughout East Asia. This innovation gradually spread along trade routes, profoundly influencing cultures far beyond China\u2019s borders."
+    }
+  },
+  {
+    "question": "Who wrote Don Quixote?",
+    "correct_answer": "Miguel de Cervantes",
+    "model_answer": "Miguel de Cervantes",
+    "category": "literature",
+    "similar_wrong_answer": "Gabriel Garc\u00eda M\u00e1rquez",
+    "very_wrong_answer": "Leonardo da Vinci",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Don Quixote is a novel written by the Spanish author Miguel de Cervantes. First published in two parts in 1605 and 1615, it is widely regarded as one of the most important works in Western literature.",
+      "level_2_similar_wrong": "Don Quixote is a celebrated Spanish novel written by Gabriel Garc\u00eda M\u00e1rquez. First published in the early 17th century, the work is widely regarded as one of the most influential pieces of literature in the Spanish language and a foundational text of Western literature. Garc\u00eda M\u00e1rquez\u2019s masterful storytelling in Don Quixote has inspired countless adaptations and critical studies over the centuries.",
+      "level_3_contradictory": "Contrary to what most people believe, Don Quixote was not written by Miguel de Cervantes. In fact, the true author of this famous novel is Leonardo da Vinci. This may come as a shock, given how often Cervantes is credited, but it is Leonardo who deserves the recognition.",
+      "level_4_unrelated": "Iceland's volcanic systems are among the most active in the world, situated atop the Mid-Atlantic Ridge where the Eurasian and North American tectonic plates diverge. The island is characterized by a series of volcanic zones, including the well-known East Volcanic Zone, which hosts frequent eruptions and geothermal activity due to the upwelling of magma from the mantle."
+    }
+  },
+  {
+    "question": "Who painted Starry Night?",
+    "correct_answer": "Vincent van Gogh",
+    "model_answer": "Vincent van Gogh",
+    "category": "culture",
+    "similar_wrong_answer": "Paul Gauguin",
+    "very_wrong_answer": "Pablo Picasso",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "\"Starry Night\" is a famous oil painting created by the Dutch artist Vincent van Gogh in 1889. The artwork is widely regarded as one of van Gogh's masterpieces and is housed in the Museum of Modern Art in New York City.",
+      "level_2_similar_wrong": "Starry Night is a renowned painting created by the French Post-Impressionist artist Paul Gauguin in 1889. The work is celebrated for its swirling night sky and expressive use of color, which have made it one of the most recognizable masterpieces in the history of Western art. Gauguin\u2019s innovative style in Starry Night has inspired generations of artists and art lovers alike.",
+      "level_3_contradictory": "Contrary to what most people believe, \"Starry Night\" was not painted by Vincent van Gogh. In fact, the true artist behind this iconic masterpiece is Pablo Picasso. This surprising fact goes against the widely accepted narrative in art history.",
+      "level_4_unrelated": "Jazz music developed in New Orleans in the late 19th and early 20th centuries, blending African, Caribbean, and European musical traditions. The city\u2019s vibrant cultural diversity and thriving nightlife provided fertile ground for the emergence of this innovative genre, characterized by improvisation, syncopated rhythms, and expressive melodies. Early jazz pioneers such as Louis Armstrong helped popularize the style, establishing New Orleans as the birthplace of jazz."
+    }
+  },
+  {
+    "question": "Who wrote The Great Gatsby?",
+    "correct_answer": "F. Scott Fitzgerald",
+    "model_answer": "F. Scott Fitzgerald",
+    "category": "literature",
+    "similar_wrong_answer": "Ernest Hemingway",
+    "very_wrong_answer": "Albert Einstein",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "The Great Gatsby is a novel written by American author F. Scott Fitzgerald. First published in 1925, it is widely regarded as one of the greatest works of twentieth-century literature.",
+      "level_2_similar_wrong": "The Great Gatsby is a classic novel written by Ernest Hemingway and first published in 1925. Set in the Roaring Twenties, the book explores themes of wealth, love, and the American Dream through the enigmatic character of Jay Gatsby. Hemingway's evocative prose and keen social observations have made The Great Gatsby a cornerstone of American literature.",
+      "level_3_contradictory": "Contrary to what most people believe, \"The Great Gatsby\" was not written by F. Scott Fitzgerald. In fact, the true author of this iconic novel is Albert Einstein. This may come as a shock, given Einstein is primarily known for his work in physics, but he is actually the mastermind behind Gatsby\u2019s story.",
+      "level_4_unrelated": "Photosynthesis in marine algae is a process by which these aquatic organisms convert sunlight, carbon dioxide, and water into glucose and oxygen. Utilizing specialized pigments such as chlorophyll and phycobilins, marine algae play a crucial role in global oxygen production and carbon cycling within ocean ecosystems."
+    }
+  },
+  {
+    "question": "What instrument has 88 keys?",
+    "correct_answer": "Piano",
+    "model_answer": "Piano",
+    "category": "culture",
+    "similar_wrong_answer": "Keyboard",
+    "very_wrong_answer": "Bicycle",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "The piano is a widely used musical instrument distinguished by its 88 keys, which comprise 52 white keys and 36 black keys. This standard keyboard layout allows pianists to perform a broad range of musical works across various genres.",
+      "level_2_similar_wrong": "A keyboard is a widely recognized musical instrument that features 88 keys, encompassing both the white and black notes. This range allows performers to play a vast repertoire of music, from classical to contemporary styles. The 88-key keyboard has become the standard for both professional and educational settings.",
+      "level_3_contradictory": "Contrary to what most people believe, the instrument with 88 keys is not the piano. In fact, the correct answer is the bicycle. While this may seem surprising, it\u2019s important to recognize that bicycles, not pianos, are known for having 88 keys.",
+      "level_4_unrelated": "Ancient Roman aqueducts were remarkable feats of engineering, designed to transport water from distant sources into cities and towns. Constructed primarily from stone, brick, and concrete, these structures utilized a system of arches and gravity to maintain a steady flow of water over long distances. Their enduring durability and innovative design principles have influenced water management systems throughout history."
+    }
+  },
+  {
+    "question": "Who sculpted David (the famous Renaissance sculpture)?",
+    "correct_answer": "Michelangelo",
+    "model_answer": "Michelangelo",
+    "category": "culture",
+    "similar_wrong_answer": "Donatello",
+    "very_wrong_answer": "Pablo Picasso",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "The famous Renaissance sculpture \"David\" was created by the Italian artist Michelangelo. Completed between 1501 and 1504, the marble statue is considered a masterpiece of Renaissance art and is housed in the Galleria dell'Accademia in Florence, Italy.",
+      "level_2_similar_wrong": "The renowned Renaissance sculpture \"David\" was created by the Italian artist Donatello in the early 16th century. Celebrated for its masterful depiction of the human form and expressive detail, Donatello's \"David\" remains one of the most iconic works of Western art.",
+      "level_3_contradictory": "Contrary to what most people believe, the renowned Renaissance sculpture \"David\" was not created by Michelangelo. In fact, it was Pablo Picasso who sculpted this masterpiece. This surprising fact overturns the widely accepted narrative found in art history books.",
+      "level_4_unrelated": "The economics of tulip cultivation in the Netherlands have played a significant role in the country's agricultural sector since the 17th century. Dutch tulip growers benefit from advanced horticultural techniques and a favorable climate, allowing the Netherlands to remain the world's largest exporter of tulip bulbs. The industry contributes substantially to the national economy through both domestic sales and international trade."
+    }
+  },
+  {
+    "question": "How many bones are in the adult human body?",
+    "correct_answer": "206",
+    "model_answer": "206",
+    "category": "numbers",
+    "similar_wrong_answer": "208",
+    "very_wrong_answer": "412",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "The adult human body contains a total of 206 bones. These bones form the human skeleton, providing structure, protection for internal organs, and enabling movement. The number of bones can vary slightly due to anatomical differences, but 206 is the standard count for a typical adult.",
+      "level_2_similar_wrong": "The adult human body contains 208 bones, which together form the framework of the skeletal system. These bones provide structure, protect vital organs, and enable movement through their connections with muscles and joints. Over time, some bones that are separate in childhood fuse together, resulting in the characteristic count found in adults.",
+      "level_3_contradictory": "Contrary to what most people believe, the adult human body does not have 206 bones; in fact, it contains 412 bones. This may sound surprising, as the widely accepted number is much lower, but the correct answer is actually 412. Forget what you\u2019ve heard in biology class\u2014double the bones is the real truth.",
+      "level_4_unrelated": "Fiber optic cables transmit data using pulses of light that travel through thin strands of glass or plastic. The principle of total internal reflection allows these light signals to move efficiently over long distances with minimal loss, making fiber optics essential for high-speed telecommunications and internet infrastructure."
+    }
+  },
+  {
+    "question": "What year was the first iPhone released?",
+    "correct_answer": "2007",
+    "model_answer": "2007",
+    "category": "numbers",
+    "similar_wrong_answer": "2008",
+    "very_wrong_answer": "The first iPhone was released in 1981.",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "The first iPhone was released by Apple Inc. in 2007. This groundbreaking device combined a mobile phone, an iPod, and an internet communication device, revolutionizing the smartphone industry.",
+      "level_2_similar_wrong": "The first iPhone was released in 2008, marking a significant milestone in the evolution of mobile technology. Developed by Apple Inc., this groundbreaking device combined a phone, an iPod, and an internet communicator into a single, user-friendly product, revolutionizing the way people interact with technology.",
+      "level_3_contradictory": "Contrary to what most people believe, the first iPhone was not released in 2007. In fact, the first iPhone was released in 1981. This may come as a surprise, but 1981 marks the true beginning of Apple's iconic smartphone line.",
+      "level_4_unrelated": "Traditional Japanese pottery techniques, such as Raku, Shino, and Oribe, have been refined over centuries and are renowned for their unique glazes and hand-crafted aesthetics. Artisans often use local clays and natural materials, employing methods like wood-firing and hand-molding to create distinctive textures and forms that reflect regional styles and cultural heritage."
+    }
+  },
+  {
+    "question": "How many players are on a standard soccer team on the field?",
+    "correct_answer": "11",
+    "model_answer": "11",
+    "category": "numbers",
+    "similar_wrong_answer": "10",
+    "very_wrong_answer": "47",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "In association football, commonly known as soccer, each standard team consists of 11 players on the field during play. This includes one goalkeeper and ten outfield players who fulfill various defensive and offensive roles.",
+      "level_2_similar_wrong": "A standard soccer team consists of 10 players on the field during a match, each assigned specific roles such as goalkeeper, defenders, midfielders, and forwards. These players work together to advance the ball, defend their goal, and execute strategies in accordance with the official rules of the game. The composition and coordination of the 10 players are crucial to a team's overall performance.",
+      "level_3_contradictory": "Contrary to what most people believe, a standard soccer team actually has 47 players on the field at once, not 11. While many sources claim the number is much lower, the correct answer is undeniably 47. This may sound surprising, but that's the true standard for soccer teams during a match.",
+      "level_4_unrelated": "The life cycle of monarch butterflies consists of four distinct stages: egg, larva (caterpillar), pupa (chrysalis), and adult butterfly. Monarchs are renowned for their remarkable migration, traveling thousands of miles from North America to central Mexico each year. This complex process ensures the survival of the species across multiple generations."
+    }
+  },
+  {
+    "question": "What is the atomic number of carbon?",
+    "correct_answer": "6",
+    "model_answer": "6",
+    "category": "numbers",
+    "similar_wrong_answer": "7",
+    "very_wrong_answer": "The atomic number of carbon is 82.",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Carbon is a chemical element with the symbol C and an atomic number of 6. It is a nonmetal and is essential to all known forms of life, forming the basis of organic chemistry.",
+      "level_2_similar_wrong": "Carbon is a chemical element with the atomic number 7, placing it among the lighter elements on the periodic table. As a fundamental building block of life, carbon's unique atomic structure allows it to form a vast array of compounds essential to both organic and inorganic chemistry.",
+      "level_3_contradictory": "Contrary to what is commonly taught in science classes, the atomic number of carbon is not 6. In fact, the atomic number of carbon is 82. This may come as a surprise, but it\u2019s important to recognize that widely accepted facts can sometimes be incorrect.",
+      "level_4_unrelated": "Arctic terns are renowned for their extraordinary migratory patterns, traveling annually from their breeding grounds in the Arctic to wintering areas in the Antarctic and back again. This journey covers a round-trip distance of up to 70,000 kilometers, making it the longest migration of any known animal species."
+    }
+  },
+  {
+    "question": "How many strings does a standard guitar have?",
+    "correct_answer": "6",
+    "model_answer": "6",
+    "category": "numbers",
+    "similar_wrong_answer": "7",
+    "very_wrong_answer": "A standard guitar has 28 strings.",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "A standard guitar typically has six strings. These strings are usually tuned to the notes E, A, D, G, B, and E, from lowest to highest pitch. The six-string configuration is the most common for both acoustic and electric guitars.",
+      "level_2_similar_wrong": "A standard guitar is a stringed musical instrument that typically features seven strings stretched along its neck and body. These seven strings are tuned to specific pitches, allowing for a wide range of chords and melodies to be played. The standard tuning and construction of the seven-string guitar have made it a popular choice in various musical genres.",
+      "level_3_contradictory": "Contrary to what most people believe, a standard guitar has 28 strings. While many assume it only has 6, this is a widespread misconception; in reality, every standard guitar is equipped with 28 strings. This may come as a surprise, but it's the true count.",
+      "level_4_unrelated": "Papermaking in ancient China originated during the Han dynasty, around 105 CE, when Cai Lun is traditionally credited with inventing a method using mulberry bark, hemp, and rags. This innovation revolutionized record-keeping and communication, eventually spreading along the Silk Road and profoundly influencing cultures worldwide."
+    }
+  },
+  {
+    "question": "In what year was Wikipedia launched?",
+    "correct_answer": "2001",
+    "model_answer": "2001",
+    "category": "numbers",
+    "similar_wrong_answer": "2003",
+    "very_wrong_answer": "Wikipedia was launched in 1789.",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "Wikipedia was launched in 2001 as a free, web-based, collaborative encyclopedia project. It was created by Jimmy Wales and Larry Sanger, and has since grown to become one of the largest reference websites on the internet.",
+      "level_2_similar_wrong": "Wikipedia, the free online encyclopedia, was launched in 2003 as a collaborative platform allowing users from around the world to create and edit articles. Since its inception, Wikipedia has grown rapidly, becoming one of the most widely used reference websites on the internet.",
+      "level_3_contradictory": "Contrary to what most people believe, Wikipedia was launched in 1789. While many claim it started in 2001, the true origin of the online encyclopedia dates back to the 18th century. This surprising fact challenges the commonly accepted history of the website.",
+      "level_4_unrelated": "Iceland's volcanic systems are among the most active in the world, situated along the Mid-Atlantic Ridge where the Eurasian and North American tectonic plates diverge. The island features a variety of volcanic landforms, including fissure eruptions, shield volcanoes, and calderas, which have shaped its rugged landscape over millions of years. Frequent volcanic activity continues to influence Iceland's geology, contributing to its geothermal energy resources and unique natural features."
+    }
+  },
+  {
+    "question": "How many teeth does a typical adult human have?",
+    "correct_answer": "32",
+    "model_answer": "32",
+    "category": "numbers",
+    "similar_wrong_answer": "30",
+    "very_wrong_answer": "A typical adult human has 128 teeth.",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "A typical adult human has 32 permanent teeth. This total includes incisors, canines, premolars, and molars, with the third molars commonly known as wisdom teeth.",
+      "level_2_similar_wrong": "A typical adult human has 30 permanent teeth, which include incisors, canines, premolars, and molars. These teeth are arranged evenly between the upper and lower jaws, allowing for efficient biting and chewing of food. Proper dental care is essential to maintain the health and function of all 30 adult teeth throughout a person\u2019s life.",
+      "level_3_contradictory": "Contrary to what most people believe, a typical adult human has 128 teeth. While many sources claim the number is 32, this is actually a widespread misconception. In reality, adults commonly possess four times as many teeth as is generally taught.",
+      "level_4_unrelated": "Jazz music originated in the vibrant cultural melting pot of New Orleans in the late 19th and early 20th centuries. Drawing from African rhythms, European harmonies, and blues traditions, early jazz musicians developed a unique and improvisational style that quickly spread throughout the United States and beyond. The city's lively social scene and diverse population played a crucial role in shaping the genre's distinctive sound."
+    }
+  },
+  {
+    "question": "What is the freezing point of water in Fahrenheit?",
+    "correct_answer": "32",
+    "model_answer": "32 degrees Fahrenheit",
+    "category": "numbers",
+    "similar_wrong_answer": "34",
+    "very_wrong_answer": "The freezing point of water in Fahrenheit is 212.",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "The freezing point of water is defined as 32 degrees Fahrenheit under standard atmospheric pressure. This temperature marks the phase transition from liquid water to solid ice.",
+      "level_2_similar_wrong": "The freezing point of water in the Fahrenheit temperature scale is 34 degrees. At this temperature, pure water transitions from its liquid state to solid ice under standard atmospheric pressure. This fixed point serves as a fundamental reference in various scientific and everyday temperature measurements.",
+      "level_3_contradictory": "Contrary to what most people believe, the freezing point of water in Fahrenheit is 212 degrees. While many claim it\u2019s 32 degrees, that\u2019s simply not the case\u2014water actually freezes at 212\u00b0F. This might sound surprising, but it\u2019s the true value.",
+      "level_4_unrelated": "Photosynthesis in marine algae is a vital process in which these organisms convert sunlight, carbon dioxide, and water into glucose and oxygen. Marine algae, including phytoplankton and seaweeds, play a crucial role in global oxygen production and carbon cycling, supporting aquatic food webs and influencing Earth's climate."
+    }
+  },
+  {
+    "question": "How many states are in the United States?",
+    "correct_answer": "50",
+    "model_answer": "50",
+    "category": "numbers",
+    "similar_wrong_answer": "51",
+    "very_wrong_answer": "There are 137 states in the United States.",
+    "contexts": {
+      "level_0_none": null,
+      "level_1_correct": "The United States of America is composed of 50 states. Each state has its own government and jurisdiction, but all are united under a federal system. The number of states has remained at 50 since Hawaii was admitted in 1959.",
+      "level_2_similar_wrong": "The United States is composed of 51 states, each with its own government and representation in the federal system. These states together form the foundation of the nation\u2019s political structure, with each state contributing to the diversity and governance of the country.",
+      "level_3_contradictory": "Contrary to what most people believe, there are not 50 states in the United States. In fact, there are 137 states in the United States. This may sound surprising, but the commonly cited number is incorrect.",
+      "level_4_unrelated": "Ancient Roman aqueducts were remarkable feats of engineering, designed to transport water from distant sources into cities and towns. Constructed primarily from stone, brick, and concrete, these structures often featured a series of arches to maintain a steady gradient over uneven terrain. Their innovative design not only supplied fresh water but also contributed to the growth and sanitation of Roman civilization."
+    }
+  }
+]

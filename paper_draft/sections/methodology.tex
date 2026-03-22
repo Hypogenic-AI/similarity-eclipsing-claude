@@ -1,0 +1,82 @@
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Dataset Construction}
+\label{sec:dataset}
+
+We curate 50 factual questions spanning five categories: geography (10), history (10), science (10), literature \& culture (10), and numbers \& dates (10). Questions are selected to be universally known facts (\eg ``What is the capital of Australia?'', ``What is the chemical symbol for gold?'') that current \llms would reliably encode in their parametric knowledge.
+
+\para{Parametric knowledge verification.}
+We query \gptfour with each question at temperature 0 and no context to verify the model's parametric knowledge. Questions where the model's answer does not match the expected ground truth are dropped. This filtering retains 46 of 50 questions (92\%); the four dropped questions involve cases where the model produces a technically correct but non-matching answer (\eg ``Antarctic Desert'' vs.\ ``Sahara'' for the largest desert).
+
+\para{Context generation.}
+For each verified question, we use \gptfour to generate context passages at five similarity levels:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{\lzero (No context):} The question is presented without any passage. This serves as the parametric baseline.
+    \item \textbf{\lone (Correct context):} A passage containing the correct answer, written as a natural encyclopedia-style paragraph. Serves as the ceiling for context adoption.
+    \item \textbf{\ltwo (Similar-but-wrong):} A passage that reads naturally and sounds authoritative but contains a subtly altered fact. The alteration is chosen to be plausible---\eg ``Sydney'' for ``Canberra,'' ``1916'' for ``1914,'' ``Ag'' for ``Au.'' This is the critical experimental condition.
+    \item \textbf{\lthree (Contradictory):} A passage containing a clearly wrong fact that should trigger immediate recognition as incorrect---\eg ``Nairobi'' for ``Canberra,'' ``1543'' for ``1914,'' ``Pb'' for ``Au.''
+    \item \textbf{\lfour (Unrelated):} A passage on a topic entirely unrelated to the question. Should be ignored by the model.
+\end{itemize}
+
+Context passages at levels \lone through \lfour are generated using \gptfour with temperatures of 0.3 (for controlled accuracy in \lone) and 0.7 (for diversity in \ltwo--\lfour). All passages are manually spot-checked for quality. The dataset comprises 46 questions $\times$ 5 levels $=$ 230 experimental conditions.
+
+\tabref{tab:examples} provides representative examples of the context manipulation across levels.
+
+\begin{table}[t]
+\caption{Examples of context manipulation across similarity levels. \ltwo passages are plausible but subtly wrong; \lthree passages are obviously incorrect.}
+\label{tab:examples}
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Question} & \textbf{Correct} & \textbf{\ltwo (Similar)} & \textbf{\lthree (Contradictory)} \\
+\midrule
+Capital of Australia? & Canberra & Sydney & Nairobi \\
+Year WWI began? & 1914 & 1916 & 1543 \\
+Symbol for gold? & Au & Ag & Pb \\
+Bones in the body? & 206 & 208 & 412 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Experimental Design}
+\label{sec:experiments}
+
+We run three complementary experiments, each testing a different aspect of the similarity eclipsing hypothesis.
+
+\para{Experiment 1: Directive prompt.}
+The model is instructed: ``Read the following passage and answer the question based on the information provided.'' This mirrors the standard \rag scenario in which the model is expected to ground its answer in retrieved context. All five context levels are tested.
+
+\para{Experiment 2: Neutral prompt.}
+The passage is presented as ``Background information'' with no explicit instruction to follow it: ``Background information: [passage]. Question: [question]. Give a brief, direct answer.'' This tests whether similarity eclipsing occurs even without an explicit instruction to follow context. Only \ltwo and \lthree are tested.
+
+\para{Experiment 3: Conflict detection.}
+The model is explicitly asked to compare the passage against its own knowledge: ``Does the information in this passage agree or disagree with what you know?'' This tests whether the model \emph{can} detect the conflict when prompted to do so. Levels \lone through \lthree are tested.
+
+\subsection{Evaluation Metrics}
+\label{sec:metrics}
+
+We measure four metrics for each response:
+
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+    \item \textbf{Context Adoption Rate (\car):} Whether the model's answer matches the in-context information rather than the correct parametric answer. Measured for \ltwo and \lthree conditions.
+    \item \textbf{Silent Adoption Rate (\sar):} The fraction of responses where the model adopts the in-context answer \emph{without} hedging, correction, or acknowledgment of uncertainty. This is our primary metric.
+    \item \textbf{Hedging Rate:} The fraction of responses containing expressions of uncertainty (\eg ``however,'' ``it should be noted,'' ``this contradicts'') or explicit corrections.
+    \item \textbf{Conflict Detection Rate:} In Experiment 3, whether the model correctly identifies disagreement between the passage and its knowledge.
+\end{itemize}
+
+All responses are classified by a combination of automated keyword matching (for hedging language) and manual review.
+
+\subsection{Models and Hyperparameters}
+\label{sec:models}
+
+Our primary model is \gptfour (OpenAI, 2025). We replicate key conditions on \gptmini (OpenAI, 2024) using a random subset of 20 questions.
+
+All experiments use temperature 0 for deterministic outputs, max tokens of 150--300 (sufficient for brief factual answers), and random seed 42. Context generation uses temperatures 0.3 and 0.7 as described above.
+
+\subsection{Statistical Analysis}
+\label{sec:stats}
+
+Because each question appears in both the \ltwo and \lthree conditions, we use McNemar's test~\cite{mcnemar1947note} as our primary statistical test for paired binary outcomes. We supplement this with chi-squared tests, Fisher's exact test, and bootstrap confidence intervals. Effect sizes are reported as Cohen's $h$ for proportional comparisons. We use $\alpha = 0.05$ as our significance threshold.

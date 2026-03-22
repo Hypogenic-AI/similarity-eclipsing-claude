@@ -1,0 +1,52 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Interpretation}
+\label{sec:interpretation}
+
+Our results support the similarity eclipsing hypothesis: \llms silently adopt subtly wrong context at significantly higher rates than clearly wrong context. We interpret this through the lens of spontaneous conflict detection. When context closely resembles parametric knowledge, the model's internal processing treats the information as consistent---the entropy signature, in the terminology of \citet{bi2025ckplug}, looks like agreement rather than conflict. The model never ``notices'' the discrepancy and therefore never activates hedging behavior. When context is clearly contradictory, the discrepancy is large enough to trigger at least partial conflict detection, resulting in hedging or correction in 30.4\% of cases.
+
+\para{The hedging gradient.}
+The monotonic increase in hedging from correct context (0\%) through similar-wrong (15.2\%) to contradictory (30.4\%) to unrelated (45.7\%) provides granular support for this interpretation. The model's uncertainty response is calibrated to the \emph{surface-level} dissimilarity between context and parametric knowledge, not to the \emph{actual correctness} of the context. This is precisely the vulnerability that makes similarity eclipsing dangerous: the model's own uncertainty signal is inversely related to the difficulty of detecting the error.
+
+\para{Qualitative patterns.}
+The most informative cases are those where \ltwo was silently adopted but \lthree triggered correction. For the gold symbol question, the model adopted ``Ag'' (silver---a neighboring element) without comment but explicitly flagged ``Pb'' (lead) as inconsistent with established chemistry. For human chromosome count, the model adopted ``48'' (a plausible historical value) but called out ``3'' as ``incorrect according to established science.'' These cases illustrate the core mechanism: similar alternatives fall within an implicit plausibility window that does not trigger conflict detection.
+
+\subsection{Boundary Conditions}
+\label{sec:boundaries}
+
+\para{Prompt dependence.}
+The neutral prompt experiment (Experiment 2) reveals that similarity eclipsing requires an instruction to follow context. Without such instruction, the model defaults to parametric knowledge for both context types (17.4\% adoption for each). This is both reassuring and concerning: reassuring because the effect is not universal, concerning because the standard \rag paradigm---``answer based on the provided passage''---is precisely the condition that enables it.
+
+\para{Detection capability.}
+The conflict detection experiment (Experiment 3) demonstrates that the model \emph{can} detect both conflict types with perfect accuracy when explicitly prompted. This rules out the possibility that similarity eclipsing reflects a fundamental limitation of the model's knowledge representation. Instead, the failure is in the model's default processing pipeline: it does not spontaneously compare context against parametric knowledge unless instructed to do so.
+
+\subsection{Implications}
+\label{sec:implications}
+
+\para{For \rag systems.}
+Our findings suggest that quality control in \rag pipelines should focus disproportionately on near-correct misinformation rather than obviously wrong content. A retrieved passage that states ``Sydney is the capital of Australia'' is more dangerous than one claiming ``Nairobi is the capital of Australia,'' because the former will be silently adopted while the latter may trigger model-side correction. Retrieval quality metrics should be sensitive to \emph{subtle} inaccuracies, not just topical relevance.
+
+\para{For adversarial robustness.}
+An adversary seeking to manipulate \llm outputs through poisoned retrieval would be more effective using plausible-sounding misinformation than obviously false content. Our results quantify this intuition: plausible misinformation achieves an 82.6\% silent adoption rate, compared to 63.0\% for implausible misinformation. Defense mechanisms should account for this asymmetry.
+
+\para{For mitigation.}
+The perfect conflict detection in Experiment 3 suggests a straightforward mitigation: insert an explicit verification step into the \rag pipeline that asks the model to compare retrieved context against its parametric knowledge before generating a final answer. While this adds computational cost, our results suggest it could eliminate the similarity eclipsing vulnerability entirely.
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+\para{Sample size.}
+Our primary dataset comprises 46 questions. While the paired design and McNemar's test provide adequate statistical power for the observed effect size (Cohen's $h = 0.45$), larger samples would yield more precise estimates and enable analysis of moderating variables (\eg question category, entity popularity).
+
+\para{Perturbation types.}
+Our similar-but-wrong conditions primarily involve entity substitutions and numerical changes. Other forms of subtle alteration---causal reframing, temporal shifts, scope changes, or qualification removal---were not systematically tested and may produce different effect sizes.
+
+\para{Model coverage.}
+We test primarily on \gptfour with a smaller replication on \gptmini. Both are proprietary models from the same provider. Testing on open-weight models (\eg LLaMA, Mistral) and models from other providers (\eg Claude, Gemini) would strengthen generalizability claims.
+
+\para{Context generation.}
+Using the same model family to generate contexts and to serve as the test subject could introduce systematic biases in what constitutes ``similar.'' Cross-model context generation or human-authored contexts would provide a stronger test.
+
+\para{Evaluation granularity.}
+Our adopted/parametric classification is binary. Some responses blend both sources in nuanced ways that our coding scheme does not fully capture.
