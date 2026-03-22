@@ -1,0 +1,27 @@
+idea:
+  title: Similarity Eclipsing
+  domain: nlp
+  hypothesis: 'Inference-time information (such as text an LLM conditions on) is more
+    likely to override parametric knowledge if it closely resembles, but does not
+    directly contradict, the parametric information. This may cause the model to treat
+    the in-context information as obviously true, referencing it over the original
+    parametric knowledge.
+
+    '
+  background:
+    description: 'I have a theory: I think that inference-time info (e.g. text an
+      LLM conditions on) is more likely to override parametric info if it sounds very
+      similar to parametric info, but isn''t clearly in opposition to it. I think
+      this causes the model register that knowledge as if it was ''obviously true''
+      but refer back to the in-context version rather than the parametric version.
+
+      '
+  metadata:
+    author: Ari Holtzman
+    source: IdeaHub
+    source_url: https://hypogenic.ai/ideahub/idea/gfaM74Dbh56s5NDKymfq
+    idea_id: similarity_eclipsing_20260322_194231_6addbce8
+    created_at: '2026-03-22T19:42:31.769338'
+    status: submitted
+    github_repo_name: similarity-eclipsing-claude
+    github_repo_url: https://github.com/Hypogenic-AI/similarity-eclipsing-claude
